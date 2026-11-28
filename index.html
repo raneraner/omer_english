@@ -39,14 +39,6 @@
             user-select: text;
             -webkit-user-select: text;
         }
-        .swatch {
-            display: inline-block;
-            width: 1.15em;
-            height: 1.15em;
-            border-radius: 0.3em;
-            border: 3px solid #cbd5e1;
-            vertical-align: middle;
-        }
         .card-bounce {
             transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease;
         }
@@ -239,13 +231,13 @@
         <section id="section-listenWord" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="listenWordProgress" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 10</span>
-                <span id="listenWordBadge" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">הקף את התמונה</span>
+                <span id="listenWordBadge" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">בחר את הפירוש</span>
             </div>
             <div class="text-center my-2 flex flex-col items-center">
                 <button onclick="replayListenWord()" class="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-600 text-white shadow-lg flex flex-col items-center justify-center border-4 border-emerald-200 card-bounce mb-3">
                     <span class="text-4xl">🔊</span><span class="text-xs font-bold mt-1">השמע מילה</span>
                 </button>
-                <h2 id="listenWordPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800">הקשב למילה ובחר את התמונה המתאימה!</h2>
+                <h2 id="listenWordPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800">הקשב למילה ובחר מה היא אומרת!</h2>
                 <p id="listenWordSub" class="text-slate-500 text-xs sm:text-sm mt-1">לחץ על הכפתור הירוק לשמיעה חוזרת</p>
             </div>
             <div id="listenWordOptions" class="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
@@ -258,7 +250,7 @@
                 <button onclick="speakCurrentReadWord()" class="flex items-center gap-1 text-xs sm:text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition"><span>🔊</span> הקרא לי עזרה</button>
             </div>
             <div class="text-center my-2 w-full">
-                <p class="text-sm sm:text-base font-bold text-slate-600 mb-2">קרא את המילה או המשפט באנגלית ובחר את התמונה המתאימה:</p>
+                <p class="text-sm sm:text-base font-bold text-slate-600 mb-2">קרא את המילה או המשפט באנגלית ובחר את הפירוש בעברית:</p>
                 <div class="inline-block bg-gradient-to-r from-blue-50 to-indigo-50 border-4 border-indigo-200 rounded-3xl px-8 py-4 shadow-md">
                     <span id="readWordTargetText" class="english-letter text-3xl sm:text-5xl font-bold text-indigo-900">dog</span>
                 </div>
@@ -275,7 +267,6 @@
             <div class="text-center my-2 w-full max-w-lg">
                 <h2 id="writeWordPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-2">כתוב את המילה באותיות קטנות:</h2>
                 <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-4 flex items-center justify-center gap-4">
-                    <span id="writeWordEmoji" class="text-4xl">🐶</span>
                     <span id="writeWordDisplay" class="english-letter text-4xl sm:text-5xl font-bold text-slate-800 tracking-wider">DOG</span>
                     <button id="writeWordSpeakBtn" onclick="speakCurrentWriteWord()" class="bg-white p-2 rounded-full shadow-sm text-lg">🔊</button>
                 </div>
@@ -321,89 +312,88 @@
         // DATA 1: THE 5 LETTERS
         // ==========================================
         const LETTERS_DATA = [
-            { id: 'A', upper: 'A', lower: 'a', hebrewName: 'אֵיי', word: 'Apple', wordHeb: 'תפוח', emoji: '🍎',
+            { id: 'A', upper: 'A', lower: 'a', hebrewName: 'אֵיי', word: 'Apple', wordHeb: 'תפוח',
               tip: 'A גדולה נראית כמו אוהל משולש, ו-a קטנה כמו תפוח עגול עם עלה בצד!',
               lightBg: 'bg-rose-50', borderColor: 'border-rose-300', textColor: 'text-rose-700' },
-            { id: 'B', upper: 'B', lower: 'b', hebrewName: 'בִּי', word: 'Book', wordHeb: 'ספר', emoji: '📖',
+            { id: 'B', upper: 'B', lower: 'b', hebrewName: 'בִּי', word: 'Book', wordHeb: 'ספר',
               tip: 'ל-B גדולה יש 2 בטנים לימין, ול-b קטנה יש בטן אחת לימין!',
               lightBg: 'bg-blue-50', borderColor: 'border-blue-300', textColor: 'text-blue-700' },
-            { id: 'N', upper: 'N', lower: 'n', hebrewName: 'אֵן', word: 'Nose', wordHeb: 'אף', emoji: '👃',
+            { id: 'N', upper: 'N', lower: 'n', hebrewName: 'אֵן', word: 'Nose', wordHeb: 'אף',
               tip: 'N גדולה עם קווים ישרים, ו-n קטנה נראית כמו שער או מנהרה קטנה!',
               lightBg: 'bg-emerald-50', borderColor: 'border-emerald-300', textColor: 'text-emerald-700' },
-            { id: 'D', upper: 'D', lower: 'd', hebrewName: 'דִּי', word: 'Dog', wordHeb: 'כלב', emoji: '🐶',
+            { id: 'D', upper: 'D', lower: 'd', hebrewName: 'דִּי', word: 'Dog', wordHeb: 'כלב',
               tip: 'שים לב! ל-d קטנה הבטן פונה שמאלה (הפוך מ-b)!',
               lightBg: 'bg-amber-50', borderColor: 'border-amber-300', textColor: 'text-amber-700' },
-            { id: 'G', upper: 'G', lower: 'g', hebrewName: 'ג׳ִי', word: 'Gift', wordHeb: 'מתנה', emoji: '🎁',
+            { id: 'G', upper: 'G', lower: 'g', hebrewName: 'ג׳ִי', word: 'Gift', wordHeb: 'מתנה',
               tip: 'ל-g קטנה יש עיגול למעלה וזנב עגול שיורד למטה כמו וו!',
               lightBg: 'bg-purple-50', borderColor: 'border-purple-300', textColor: 'text-purple-700' }
         ];
 
         // ==========================================
         // DATA 2: 54 EXAM WORDS
-        // group = מילים שהתמונה שלהן דומה, כדי שלא יופיעו יחד כאפשרויות
-        // swatch = צבע אמיתי במקום אימוג'י
+        // group = מילים קרובות במשמעות, כדי שלא יופיעו יחד כאפשרויות
         // ==========================================
         const EXAM_VOCABULARY = [
             // People & Family (11)
-            { word: 'boy', hebrew: 'ילד', emoji: '👦', category: 'family', group: 'boy' },
-            { word: 'girl', hebrew: 'ילדה', emoji: '👧', category: 'family', group: 'girl' },
-            { word: 'mom', hebrew: 'אמא', emoji: '👩', category: 'family', group: 'woman' },
-            { word: 'dad', hebrew: 'אבא', emoji: '👨', category: 'family', group: 'man' },
-            { word: 'man', hebrew: 'איש', emoji: '🧔', category: 'family', group: 'man' },
-            { word: 'woman', hebrew: 'אישה', emoji: '👩‍🦱', category: 'family', group: 'woman' },
-            { word: 'baby', hebrew: 'תינוק', emoji: '👶', category: 'family' },
-            { word: 'sister', hebrew: 'אחות', emoji: '👧', category: 'family', group: 'girl' },
-            { word: 'brother', hebrew: 'אח', emoji: '👦', category: 'family', group: 'boy' },
-            { word: 'grandma', hebrew: 'סבתא', emoji: '👵', category: 'family' },
-            { word: 'grandpa', hebrew: 'סבא', emoji: '👴', category: 'family' },
+            { word: 'boy', hebrew: 'ילד', category: 'family', group: 'boy' },
+            { word: 'girl', hebrew: 'ילדה', category: 'family', group: 'girl' },
+            { word: 'mom', hebrew: 'אמא', category: 'family', group: 'woman' },
+            { word: 'dad', hebrew: 'אבא', category: 'family', group: 'man' },
+            { word: 'man', hebrew: 'איש', category: 'family', group: 'man' },
+            { word: 'woman', hebrew: 'אישה', category: 'family', group: 'woman' },
+            { word: 'baby', hebrew: 'תינוק', category: 'family' },
+            { word: 'sister', hebrew: 'אחות', category: 'family', group: 'girl' },
+            { word: 'brother', hebrew: 'אח', category: 'family', group: 'boy' },
+            { word: 'grandma', hebrew: 'סבתא', category: 'family' },
+            { word: 'grandpa', hebrew: 'סבא', category: 'family' },
             // Animals & Food (4)
-            { word: 'dog', hebrew: 'כלב', emoji: '🐶', category: 'animals' },
-            { word: 'cat', hebrew: 'חתול', emoji: '🐱', category: 'animals' },
-            { word: 'duck', hebrew: 'ברווז', emoji: '🦆', category: 'animals' },
-            { word: 'apple', hebrew: 'תפוח', emoji: '🍎', category: 'animals' },
+            { word: 'dog', hebrew: 'כלב', category: 'animals' },
+            { word: 'cat', hebrew: 'חתול', category: 'animals' },
+            { word: 'duck', hebrew: 'ברווז', category: 'animals' },
+            { word: 'apple', hebrew: 'תפוח', category: 'animals' },
             // Colors (8)
-            { word: 'black', hebrew: 'שחור', swatch: '#111827', category: 'colors', group: 'color' },
-            { word: 'white', hebrew: 'לבן', swatch: '#ffffff', category: 'colors', group: 'color' },
-            { word: 'red', hebrew: 'אדום', swatch: '#ef4444', category: 'colors', group: 'color' },
-            { word: 'blue', hebrew: 'כחול', swatch: '#3b82f6', category: 'colors', group: 'color' },
-            { word: 'green', hebrew: 'ירוק', swatch: '#22c55e', category: 'colors', group: 'color' },
-            { word: 'yellow', hebrew: 'צהוב', swatch: '#facc15', category: 'colors', group: 'color' },
-            { word: 'orange', hebrew: 'כתום', swatch: '#f97316', category: 'colors', group: 'color' },
-            { word: 'gray', hebrew: 'אפור', swatch: '#9ca3af', category: 'colors', group: 'color' },
+            { word: 'black', hebrew: 'שחור', category: 'colors', group: 'color' },
+            { word: 'white', hebrew: 'לבן', category: 'colors', group: 'color' },
+            { word: 'red', hebrew: 'אדום', category: 'colors', group: 'color' },
+            { word: 'blue', hebrew: 'כחול', category: 'colors', group: 'color' },
+            { word: 'green', hebrew: 'ירוק', category: 'colors', group: 'color' },
+            { word: 'yellow', hebrew: 'צהוב', category: 'colors', group: 'color' },
+            { word: 'orange', hebrew: 'כתום', category: 'colors', group: 'color' },
+            { word: 'gray', hebrew: 'אפור', category: 'colors', group: 'color' },
             // Numbers 0-12 (13)
-            { word: 'zero', hebrew: 'אפס (0)', emoji: '0️⃣', category: 'numbers' },
-            { word: 'one', hebrew: 'אחת (1)', emoji: '1️⃣', category: 'numbers' },
-            { word: 'two', hebrew: 'שתיים (2)', emoji: '2️⃣', category: 'numbers' },
-            { word: 'three', hebrew: 'שלוש (3)', emoji: '3️⃣', category: 'numbers' },
-            { word: 'four', hebrew: 'ארבע (4)', emoji: '4️⃣', category: 'numbers' },
-            { word: 'five', hebrew: 'חמש (5)', emoji: '5️⃣', category: 'numbers' },
-            { word: 'six', hebrew: 'שש (6)', emoji: '6️⃣', category: 'numbers' },
-            { word: 'seven', hebrew: 'שבע (7)', emoji: '7️⃣', category: 'numbers' },
-            { word: 'eight', hebrew: 'שמונה (8)', emoji: '8️⃣', category: 'numbers' },
-            { word: 'nine', hebrew: 'תשע (9)', emoji: '9️⃣', category: 'numbers' },
-            { word: 'ten', hebrew: 'עשר (10)', emoji: '🔟', category: 'numbers' },
-            { word: 'eleven', hebrew: 'אחת עשרה (11)', emoji: '1️⃣1️⃣', category: 'numbers' },
-            { word: 'twelve', hebrew: 'שתים עשרה (12)', emoji: '1️⃣2️⃣', category: 'numbers' },
+            { word: 'zero', hebrew: 'אפס (0)', category: 'numbers' },
+            { word: 'one', hebrew: 'אחת (1)', category: 'numbers' },
+            { word: 'two', hebrew: 'שתיים (2)', category: 'numbers' },
+            { word: 'three', hebrew: 'שלוש (3)', category: 'numbers' },
+            { word: 'four', hebrew: 'ארבע (4)', category: 'numbers' },
+            { word: 'five', hebrew: 'חמש (5)', category: 'numbers' },
+            { word: 'six', hebrew: 'שש (6)', category: 'numbers' },
+            { word: 'seven', hebrew: 'שבע (7)', category: 'numbers' },
+            { word: 'eight', hebrew: 'שמונה (8)', category: 'numbers' },
+            { word: 'nine', hebrew: 'תשע (9)', category: 'numbers' },
+            { word: 'ten', hebrew: 'עשר (10)', category: 'numbers' },
+            { word: 'eleven', hebrew: 'אחת עשרה (11)', category: 'numbers' },
+            { word: 'twelve', hebrew: 'שתים עשרה (12)', category: 'numbers' },
             // Objects, Body & Home (11)
-            { word: 'bag', hebrew: 'תיק', emoji: '🎒', category: 'objects' },
-            { word: 'book', hebrew: 'ספר', emoji: '📖', category: 'objects', group: 'book' },
-            { word: 'box', hebrew: 'קופסה', emoji: '📦', category: 'objects' },
-            { word: 'notebook', hebrew: 'מחברת', emoji: '📓', category: 'objects', group: 'book' },
-            { word: 'computer', hebrew: 'מחשב', emoji: '💻', category: 'objects' },
-            { word: 'desk', hebrew: 'שולחן כתיבה', html: '<svg viewBox="0 0 64 64" width="1em" height="1em" style="display:inline-block"><rect x="15" y="9" width="13" height="11" rx="1.5" fill="#60a5fa"/><rect x="4" y="20" width="56" height="7" rx="2" fill="#a16207"/><rect x="8" y="27" width="6" height="30" fill="#854d0e"/><rect x="50" y="27" width="6" height="30" fill="#854d0e"/><rect x="30" y="27" width="20" height="13" fill="#ca8a04"/><circle cx="40" cy="33.5" r="1.8" fill="#422006"/></svg>', category: 'objects' },
-            { word: 'gift', hebrew: 'מתנה', emoji: '🎁', category: 'objects' },
-            { word: 'door', hebrew: 'דלת', emoji: '🚪', category: 'objects' },
-            { word: 'house', hebrew: 'בית', emoji: '🏠', category: 'objects' },
-            { word: 'nose', hebrew: 'אף', emoji: '👃', category: 'objects' },
-            { word: 'mouth', hebrew: 'פה', emoji: '👄', category: 'objects' },
+            { word: 'bag', hebrew: 'תיק', category: 'objects' },
+            { word: 'book', hebrew: 'ספר', category: 'objects', group: 'book' },
+            { word: 'box', hebrew: 'קופסה', category: 'objects' },
+            { word: 'notebook', hebrew: 'מחברת', category: 'objects', group: 'book' },
+            { word: 'computer', hebrew: 'מחשב', category: 'objects' },
+            { word: 'desk', hebrew: 'שולחן כתיבה', category: 'objects' },
+            { word: 'gift', hebrew: 'מתנה', category: 'objects' },
+            { word: 'door', hebrew: 'דלת', category: 'objects' },
+            { word: 'house', hebrew: 'בית', category: 'objects' },
+            { word: 'nose', hebrew: 'אף', category: 'objects' },
+            { word: 'mouth', hebrew: 'פה', category: 'objects' },
             // Adjectives, Actions & Key Phrases (7)
-            { word: 'big', hebrew: 'גדול', html: '<span style="display:inline-flex;align-items:flex-end;gap:2px"><span style="font-size:1.2em;line-height:1">🏀</span><span style="font-size:0.45em;line-height:1;opacity:.25">🏀</span></span>', category: 'phrases' },
-            { word: 'small', hebrew: 'קטן', html: '<span style="display:inline-flex;align-items:flex-end;gap:2px"><span style="font-size:1.2em;line-height:1;opacity:.25">🏀</span><span style="font-size:0.45em;line-height:1">🏀</span></span>', category: 'phrases' },
-            { word: 'sad', hebrew: 'עצוב', emoji: '😢', category: 'phrases', group: 'feel' },
-            { word: 'bad', hebrew: 'רע / לא טוב', emoji: '👎', category: 'phrases', group: 'feel' },
-            { word: 'help', hebrew: 'עזרה / לעזור', emoji: '🆘', category: 'phrases' },
-            { word: 'I have', hebrew: 'יש לי', emoji: '🤲', category: 'phrases' },
-            { word: 'look', hebrew: 'תסתכלו / להסתכל', emoji: '👀', category: 'phrases' }
+            { word: 'big', hebrew: 'גדול', category: 'phrases' },
+            { word: 'small', hebrew: 'קטן', category: 'phrases' },
+            { word: 'sad', hebrew: 'עצוב', category: 'phrases', group: 'feel' },
+            { word: 'bad', hebrew: 'רע / לא טוב', category: 'phrases', group: 'feel' },
+            { word: 'help', hebrew: 'עזרה / לעזור', category: 'phrases' },
+            { word: 'I have', hebrew: 'יש לי', category: 'phrases' },
+            { word: 'look', hebrew: 'תסתכלו / להסתכל', category: 'phrases' }
         ];
 
         // האות הפותחת מחושבת אוטומטית, רק לאותיות של המבחן
@@ -424,20 +414,20 @@
         ];
 
         const READING_ITEMS = [
-            { text: 'I have a dog.', hebrew: 'יש לי כלב', emoji: '🐶', distractors: ['🐱', '🦆', '🍎'] },
-            { text: 'I have a book.', hebrew: 'יש לי ספר', emoji: '📖', distractors: ['🎒', '📦', '💻'] },
-            { text: 'I have a gift.', hebrew: 'יש לי מתנה', emoji: '🎁', distractors: ['🎒', '🍎', '🏠'] },
-            { text: 'I have a bag.', hebrew: 'יש לי תיק', emoji: '🎒', distractors: ['📦', '🎁', '📖'] },
-            { text: 'Look! A cat.', hebrew: 'תסתכלו! חתול', emoji: '🐱', distractors: ['🐶', '🦆', '👦'] },
-            { text: 'Look! A duck.', hebrew: 'תסתכלו! ברווז', emoji: '🦆', distractors: ['🐶', '🐱', '🍎'] },
-            { text: 'Look! A baby.', hebrew: 'תסתכלו! תינוק', emoji: '👶', distractors: ['👵', '👴', '🐱'] },
-            { text: 'bag', hebrew: 'תיק', emoji: '🎒', distractors: ['📖', '📦', '📓'] },
-            { text: 'box', hebrew: 'קופסה', emoji: '📦', distractors: ['🎁', '🎒', '🚪'] },
-            { text: 'dad', hebrew: 'אבא', emoji: '👨', distractors: ['👩', '👵', '👶'] },
-            { text: 'mom', hebrew: 'אמא', emoji: '👩', distractors: ['👨', '👴', '👶'] },
-            { text: 'sad', hebrew: 'עצוב', emoji: '😢', distractors: ['🐶', '🏠', '👀'] },
-            { text: 'door', hebrew: 'דלת', emoji: '🚪', distractors: ['🏠', '💻', '🎁'] },
-            { text: 'house', hebrew: 'בית', emoji: '🏠', distractors: ['🚪', '🍎', '🎒'] }
+            { text: 'I have a dog.', hebrew: 'יש לי כלב', distractors: ['יש לי חתול', 'יש לי ברווז', 'תסתכלו! כלב'] },
+            { text: 'I have a book.', hebrew: 'יש לי ספר', distractors: ['יש לי תיק', 'יש לי קופסה', 'יש לי מחברת'] },
+            { text: 'I have a gift.', hebrew: 'יש לי מתנה', distractors: ['יש לי תיק', 'יש לי תפוח', 'תסתכלו! מתנה'] },
+            { text: 'I have a bag.', hebrew: 'יש לי תיק', distractors: ['יש לי קופסה', 'יש לי ספר', 'יש לי מתנה'] },
+            { text: 'Look! A cat.', hebrew: 'תסתכלו! חתול', distractors: ['תסתכלו! כלב', 'יש לי חתול', 'תסתכלו! ברווז'] },
+            { text: 'Look! A duck.', hebrew: 'תסתכלו! ברווז', distractors: ['תסתכלו! חתול', 'יש לי ברווז', 'תסתכלו! תינוק'] },
+            { text: 'Look! A baby.', hebrew: 'תסתכלו! תינוק', distractors: ['תסתכלו! סבתא', 'יש לי תינוק', 'תסתכלו! ילד'] },
+            { text: 'bag', hebrew: 'תיק', distractors: ['ספר', 'קופסה', 'מחברת'] },
+            { text: 'box', hebrew: 'קופסה', distractors: ['מתנה', 'תיק', 'דלת'] },
+            { text: 'dad', hebrew: 'אבא', distractors: ['אמא', 'סבא', 'תינוק'] },
+            { text: 'mom', hebrew: 'אמא', distractors: ['אבא', 'סבתא', 'ילדה'] },
+            { text: 'sad', hebrew: 'עצוב', distractors: ['רע / לא טוב', 'גדול', 'קטן'] },
+            { text: 'door', hebrew: 'דלת', distractors: ['בית', 'שולחן כתיבה', 'מחשב'] },
+            { text: 'house', hebrew: 'בית', distractors: ['דלת', 'קופסה', 'תיק'] }
         ];
 
         const PRAISES = [
@@ -613,13 +603,6 @@
         // ==========================================
         // HELPERS
         // ==========================================
-        function hasPic(item) { return !!(item.emoji || item.swatch || item.html); }
-        function picHtml(item, cls) {
-            if (item.swatch) return `<span class="swatch ${cls || ''} pointer-events-none" style="background:${item.swatch}"></span>`;
-            if (item.html) return `<span class="${cls || ''} pointer-events-none">${item.html}</span>`;
-            if (item.emoji) return `<span class="${cls || ''} pointer-events-none">${item.emoji}</span>`;
-            return '';
-        }
         function sameGroup(a, b) { return a.group && b.group && a.group === b.group; }
 
         function updateStats(pointsDelta, resetStreak) {
@@ -726,7 +709,6 @@
                         <span class="english-letter text-6xl font-bold ${item.textColor}">${item.lower}</span>
                     </div>
                     <div class="bg-white/90 rounded-2xl px-3 py-2 w-full mb-2 shadow-sm">
-                        <div class="text-2xl mb-0.5">${item.emoji}</div>
                         <div class="english-letter font-bold text-slate-800 text-base">${item.word}</div>
                         <div class="text-xs text-slate-500">${item.wordHeb}</div>
                     </div>
@@ -853,7 +835,7 @@
         function toggleFindHint() {
             if (!currentFindQuestion) return;
             const { letterObj } = currentFindQuestion;
-            document.getElementById('findSubHint').textContent = `רמז: האות ״${letterObj.hebrewName}״, כמו במילה ${letterObj.word} (${letterObj.wordHeb}) ${letterObj.emoji}`;
+            document.getElementById('findSubHint').textContent = `רמז: האות ״${letterObj.hebrewName}״, כמו במילה ${letterObj.word} (${letterObj.wordHeb})`;
             speakLetter(letterObj.upper, letterObj.word);
         }
 
@@ -985,7 +967,7 @@
                         <span class="font-bold text-indigo-600">${item.startsWith ? `אות: ${item.startsWith}` : ''}</span>
                         <span>🔊</span>
                     </div>
-                    ${hasPic(item) ? `<div class="text-3xl my-1">${picHtml(item)}</div>` : `<div class="h-3"></div>`}
+                    <div class="h-2"></div>
                     <div class="english-letter font-bold text-lg text-slate-800 leading-tight">${item.word}</div>
                     <div class="english-letter font-bold text-sm text-indigo-600 tracking-wide mt-0.5">${item.word.toUpperCase()}</div>
                     <div class="text-xs font-extrabold text-emerald-700 mt-1.5 pt-1 border-t border-slate-100 w-full">${item.hebrew}</div>`;
@@ -1018,8 +1000,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn option-btn-match min-h-[84px] rounded-2xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center gap-2 px-3 py-2 card-bounce";
-                btn.innerHTML = `${picHtml(opt, 'text-2xl sm:text-3xl')}
-                    <span class="text-base sm:text-lg font-extrabold text-slate-800 pointer-events-none">${opt.hebrew}</span>`;
+                btn.innerHTML = `<span class="text-base sm:text-lg font-extrabold text-slate-800 pointer-events-none">${opt.hebrew}</span>`;
                 btn.onclick = () => { btn.blur(); handleVocabQuizAnswer(opt.word === q.word, btn); };
                 grid.appendChild(btn);
             });
@@ -1052,7 +1033,7 @@
         // MODE 6: LISTENING
         // ==========================================
         function initListenWordGame() {
-            const pictureItems = shuffleArray(EXAM_VOCABULARY.filter(v => hasPic(v) && !['I have', 'look', 'help'].includes(v.word))).slice(0, 6);
+            const pictureItems = shuffleArray(EXAM_VOCABULARY.filter(v => !['I have', 'look', 'help'].includes(v.word))).slice(0, 6);
             const letterItems = shuffleArray(EXAM_VOCABULARY.filter(v => v.startsWith)).slice(0, 4);
             listenWordQueue = shuffleArray([
                 ...pictureItems.map(item => ({ type: 'picture', item })),
@@ -1073,23 +1054,23 @@
             grid.innerHTML = '';
 
             if (type === 'picture') {
-                document.getElementById('listenWordBadge').textContent = "הקף את התמונה המתאימה";
-                document.getElementById('listenWordPrompt').textContent = "הקשב למילה באנגלית ובחר את התמונה המתאימה!";
+                document.getElementById('listenWordBadge').textContent = "בחר את הפירוש";
+                document.getElementById('listenWordPrompt').textContent = "הקשב למילה באנגלית ובחר מה היא אומרת!";
                 document.getElementById('listenWordSub').textContent = "לחץ על הרמקול הירוק כדי לשמוע שוב";
                 // בצבעים - המסיחים הם צבעים אחרים. בשאר - לא מערבבים תמונות דומות (אמא/אישה, ילד/אח...)
                 const pool = item.group === 'color'
                     ? EXAM_VOCABULARY.filter(v => v.group === 'color' && v.word !== item.word)
-                    : EXAM_VOCABULARY.filter(v => hasPic(v) && v.word !== item.word && !sameGroup(v, item) && v.category === item.category);
+                    : EXAM_VOCABULARY.filter(v => v.word !== item.word && !sameGroup(v, item) && v.category === item.category);
                 let others = shuffleArray(pool).slice(0, 3);
                 if (others.length < 3) {
-                    const extra = shuffleArray(EXAM_VOCABULARY.filter(v => hasPic(v) && v.word !== item.word && !sameGroup(v, item) && !others.includes(v) && v.group !== 'color'));
+                    const extra = shuffleArray(EXAM_VOCABULARY.filter(v => v.word !== item.word && !sameGroup(v, item) && !others.includes(v) && v.group !== 'color'));
                     others = others.concat(extra.slice(0, 3 - others.length));
                 }
                 shuffleArray([item, ...others]).forEach(opt => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = "option-btn h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex flex-col items-center justify-center card-bounce p-2";
-                    btn.innerHTML = `<span class="text-5xl sm:text-6xl pointer-events-none">${picHtml(opt)}</span>`;
+                    btn.innerHTML = `<span class="text-lg sm:text-xl font-extrabold text-slate-800 pointer-events-none">${opt.hebrew}</span>`;
                     btn.onclick = () => { btn.blur(); handleListenWordAnswer(opt.word === item.word, btn, `${item.word} = ${item.hebrew}`); };
                     grid.appendChild(btn);
                 });
@@ -1150,12 +1131,12 @@
             document.getElementById('readWordTargetText').textContent = currentReadWordQ.text;
             const grid = document.getElementById('readWordOptions');
             grid.innerHTML = '';
-            shuffleArray([currentReadWordQ.emoji, ...currentReadWordQ.distractors]).forEach(emojiOpt => {
+            shuffleArray([currentReadWordQ.hebrew, ...currentReadWordQ.distractors]).forEach(opt => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center card-bounce";
-                btn.innerHTML = `<span class="text-5xl sm:text-6xl pointer-events-none">${emojiOpt}</span>`;
-                btn.onclick = () => { btn.blur(); handleReadWordAnswer(emojiOpt === currentReadWordQ.emoji, btn); };
+                btn.innerHTML = `<span class="text-lg sm:text-xl font-extrabold text-slate-800 pointer-events-none">${opt}</span>`;
+                btn.onclick = () => { btn.blur(); handleReadWordAnswer(opt === currentReadWordQ.hebrew, btn); };
                 grid.appendChild(btn);
             });
         }
@@ -1186,13 +1167,13 @@
         // MODE 8: WRITING (שם פרטי + גדולות לקטנות)
         // ==========================================
         function initWriteWordGame() {
-            const candidates = EXAM_VOCABULARY.filter(v => /^[a-z]+$/.test(v.word) && v.word.length <= 6 && hasPic(v));
+            const candidates = EXAM_VOCABULARY.filter(v => /^[a-z]+$/.test(v.word) && v.word.length <= 6);
             const words = shuffleArray(candidates).slice(0, 7).map(v => ({
                 type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', item: v,
                 display: v.word.toUpperCase(), answer: v.word, audio: v.word
             }));
             writeWordQueue = [
-                { type: 'name', prompt: 'כתוב את השם הפרטי שלך באנגלית (התחל באות גדולה!):', hintEmoji: '👑',
+                { type: 'name', prompt: 'כתוב את השם הפרטי שלך באנגלית (התחל באות גדולה!):',
                   display: CHILD_NAME_HE, answer: CHILD_NAME_EN, audio: CHILD_NAME_EN },
                 ...words
             ];
@@ -1207,8 +1188,7 @@
             document.getElementById('writeWordProgress').textContent = `שאלה ${writeWordIndex + 1} מתוך ${writeWordQueue.length}`;
             document.getElementById('writeWordTypeBadge').textContent = q.type === 'name' ? 'כתיבת שם פרטי' : 'גדולות לקטנות';
             document.getElementById('writeWordPrompt').textContent = q.prompt;
-            document.getElementById('writeWordEmoji').innerHTML = q.type === 'name' ? q.hintEmoji : picHtml(q.item);
-            const disp = document.getElementById('writeWordDisplay');
+                        const disp = document.getElementById('writeWordDisplay');
             disp.textContent = q.display;
             disp.className = q.type === 'name'
                 ? "text-4xl sm:text-5xl font-bold text-slate-800"
