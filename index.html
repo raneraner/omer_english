@@ -7,13 +7,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="המבחן של עומר">
     <title>אלוף האנגלית של עומר! 🏆</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Rubik for Hebrew, Comic Neue & Fredoka for clear kid-friendly English letters -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         body {
@@ -24,80 +21,59 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-        
         button {
             outline: none !important;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
         }
-        button:focus, button:focus-visible {
-            outline: none !important;
-            box-shadow: none;
-        }
+        button:focus, button:focus-visible { outline: none !important; box-shadow: none; }
 
         .english-letter {
             font-family: 'Comic Neue', 'Fredoka', cursive, sans-serif;
             direction: ltr;
             display: inline-block;
         }
-
         .english-input {
             font-family: 'Comic Neue', 'Fredoka', cursive, sans-serif;
             direction: ltr;
             user-select: text;
             -webkit-user-select: text;
         }
-
+        .swatch {
+            display: inline-block;
+            width: 1.15em;
+            height: 1.15em;
+            border-radius: 0.3em;
+            border: 3px solid #cbd5e1;
+            vertical-align: middle;
+        }
         .card-bounce {
             transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease;
         }
-        
         @media (hover: hover) and (pointer: fine) {
-            .card-bounce:hover {
-                transform: translateY(-4px) scale(1.02);
-            }
-            .option-btn-match:hover {
-                background-color: #eef2ff;
-                border-color: #a5b4fc;
-            }
-            .option-btn-find:hover {
-                background-color: #fffbeb;
-                border-color: #fcd34d;
-            }
+            .card-bounce:hover { transform: translateY(-4px) scale(1.02); }
+            .option-btn-match:hover { background-color: #eef2ff; border-color: #a5b4fc; }
+            .option-btn-find:hover { background-color: #fffbeb; border-color: #fcd34d; }
         }
-
-        .card-bounce:active {
-            transform: translateY(2px) scale(0.96);
-        }
+        .card-bounce:active { transform: translateY(2px) scale(0.96); }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-8px) rotate(-3deg); }
             75% { transform: translateX(8px) rotate(3deg); }
         }
-        .animate-shake {
-            animation: shake 0.4s ease-in-out;
-        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
 
         @keyframes pop {
             0% { transform: scale(0.8); opacity: 0.5; }
             50% { transform: scale(1.12); }
             100% { transform: scale(1); opacity: 1; }
         }
-        .animate-pop {
-            animation: pop 0.35s ease-out forwards;
-        }
+        .animate-pop { animation: pop 0.35s ease-out forwards; }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #93c5fd;
-            border-radius: 9999px;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 9999px; }
     </style>
 </head>
 <body class="p-3 sm:p-6 flex flex-col items-center justify-start">
@@ -105,9 +81,7 @@
     <!-- Audio Unlock Welcome Overlay -->
     <div id="audioUnlockOverlay" class="fixed inset-0 z-50 bg-indigo-950/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-amber-400 animate-pop">
-            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg text-white">
-                🔊
-            </div>
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg text-white">🔊</div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">שלום עומר! 👋</h2>
             <p class="text-slate-600 mb-6 text-base sm:text-lg leading-relaxed">
                 מוכן להתאמן למבחן באנגלית (יחידה 1)?<br>
@@ -115,104 +89,64 @@
                 <span class="text-sm text-slate-500">לחץ על הכפתור להפעלת הקול והתחלת המשחק</span>
             </p>
             <button onclick="unlockAudioAndStart()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-xl shadow-xl card-bounce flex items-center justify-center gap-3">
-                <span>🔊</span>
-                <span>הפעל קול והתחל לשחק!</span>
+                <span>🔊</span><span>הפעל קול והתחל לשחק!</span>
             </button>
         </div>
     </div>
 
-    <!-- Top Header & Scoreboard -->
+    <!-- Header -->
     <header class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-lg border-2 border-blue-200 p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-2xl sm:text-3xl shadow-md text-white font-bold">
-                🚀
-            </div>
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-2xl sm:text-3xl shadow-md text-white font-bold">🚀</div>
             <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">הכנה למבחן של עומר!</h1>
                 <p class="text-xs sm:text-sm text-slate-500 font-medium">אותיות <span class="english-letter font-bold text-indigo-600">Aa, Bb, Nn, Dd, Gg</span> + 54 מילות המבחן</p>
             </div>
         </div>
-
-        <!-- Stats & Audio Test Button -->
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
             <button onclick="testAudioSystem()" id="audioTestBtn" class="flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-indigo-700 px-3 py-1.5 rounded-2xl shadow-sm font-bold text-xs sm:text-sm card-bounce">
-                <span>🔊</span>
-                <span id="audioStatusText">בדיקת שמע</span>
+                <span>🔊</span><span id="audioStatusText">בדיקת שמע</span>
             </button>
             <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-2xl shadow-sm">
-                <span class="text-xl">⭐</span>
-                <span id="scoreDisplay" class="font-extrabold text-amber-800 text-lg">0</span>
+                <span class="text-xl">⭐</span><span id="scoreDisplay" class="font-extrabold text-amber-800 text-lg">0</span>
             </div>
             <div class="flex items-center gap-1.5 bg-orange-100 border-2 border-orange-300 px-3.5 py-1.5 rounded-2xl shadow-sm" title="רצף הצלחות">
-                <span class="text-xl">🔥</span>
-                <span id="streakDisplay" class="font-extrabold text-orange-800 text-lg">0</span>
+                <span class="text-xl">🔥</span><span id="streakDisplay" class="font-extrabold text-orange-800 text-lg">0</span>
             </div>
         </div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation -->
     <nav class="w-full max-w-4xl mb-6 space-y-2">
         <div class="text-xs font-extrabold text-indigo-900 px-1">חלק א׳: אותיות (A, B, N, D, G)</div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button onclick="switchMode('learn')" id="tab-learn" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">📚</span>
-                <span>הכרת האותיות</span>
-            </button>
-            <button onclick="switchMode('matchCase')" id="tab-matchCase" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">🔄</span>
-                <span>גדולה וקטנה</span>
-            </button>
-            <button onclick="switchMode('findLetter')" id="tab-findLetter" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">🎧</span>
-                <span>זהה את האות</span>
-            </button>
-            <button onclick="switchMode('pairs')" id="tab-pairs" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">🧩</span>
-                <span>לוח זוגות</span>
-            </button>
+            <button onclick="switchMode('learn')" id="tab-learn" class="mode-tab"><span class="text-lg">📚</span><span>הכרת האותיות</span></button>
+            <button onclick="switchMode('matchCase')" id="tab-matchCase" class="mode-tab"><span class="text-lg">🔄</span><span>גדולה וקטנה</span></button>
+            <button onclick="switchMode('findLetter')" id="tab-findLetter" class="mode-tab"><span class="text-lg">🎧</span><span>זהה את האות</span></button>
+            <button onclick="switchMode('pairs')" id="tab-pairs" class="mode-tab"><span class="text-lg">🧩</span><span>לוח זוגות</span></button>
         </div>
-
         <div class="text-xs font-extrabold text-emerald-900 px-1 pt-1">חלק ב׳: אוצר מילים, הבנת הנשמע, קריאה וכתיבה</div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <button onclick="switchMode('vocab')" id="tab-vocab" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">🗣️</span>
-                <span>אוצר מילים</span>
-            </button>
-            <button onclick="switchMode('vocabQuiz')" id="tab-vocabQuiz" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">🎯</span>
-                <span>תרגול 54 מילים</span>
-            </button>
-            <button onclick="switchMode('listenWord')" id="tab-listenWord" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">👂</span>
-                <span>הבנת הנשמע</span>
-            </button>
-            <button onclick="switchMode('readWord')" id="tab-readWord" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all">
-                <span class="text-lg">📖</span>
-                <span>קריאה והתאמה</span>
-            </button>
-            <button onclick="switchMode('writeWord')" id="tab-writeWord" class="mode-tab card-bounce flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm shadow-sm border-2 transition-all col-span-2 sm:col-span-1">
-                <span class="text-lg">✍️</span>
-                <span>כתיבה ושם</span>
-            </button>
+            <button onclick="switchMode('vocab')" id="tab-vocab" class="mode-tab"><span class="text-lg">🗣️</span><span>אוצר מילים</span></button>
+            <button onclick="switchMode('vocabQuiz')" id="tab-vocabQuiz" class="mode-tab"><span class="text-lg">🎯</span><span>תרגול 54 מילים</span></button>
+            <button onclick="switchMode('listenWord')" id="tab-listenWord" class="mode-tab"><span class="text-lg">👂</span><span>הבנת הנשמע</span></button>
+            <button onclick="switchMode('readWord')" id="tab-readWord" class="mode-tab"><span class="text-lg">📖</span><span>קריאה והתאמה</span></button>
+            <button onclick="switchMode('writeWord')" id="tab-writeWord" class="mode-tab"><span class="text-lg">✍️</span><span>כתיבה ושם</span></button>
         </div>
     </nav>
 
-    <!-- Main Game Container -->
+    <!-- Main -->
     <main class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-2 border-indigo-100 p-4 sm:p-8 min-h-[450px] flex flex-col justify-between relative overflow-hidden">
-        
-        <!-- Feedback Banner -->
+
         <div id="feedbackBanner" class="hidden mb-4 py-2.5 px-4 rounded-2xl text-center font-bold text-base sm:text-lg transition-all"></div>
 
-        <!-- MODE 1: LEARN CARDS (הכרת האותיות) -->
+        <!-- MODE 1: LEARN -->
         <section id="section-learn" class="w-full flex-1 flex flex-col justify-between">
             <div class="text-center mb-5">
                 <h2 class="text-2xl font-extrabold text-slate-800 mb-1">בוא נכיר את 5 האותיות למבחן! 🌟</h2>
                 <p class="text-slate-600 text-sm sm:text-base">לחץ על כל כרטיסייה כדי לשמוע איך אומרים את האות באנגלית ולראות טיפ לזכירה</p>
             </div>
-
             <div id="learnGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 my-auto"></div>
-
-            <!-- Tricky Letters Tip Box -->
             <div class="mt-6 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <span class="text-3xl">💡</span>
@@ -223,93 +157,73 @@
                         </p>
                     </div>
                 </div>
-                <button onclick="switchMode('matchCase')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md card-bounce">
-                    הבנתי! בוא נתרגל ⬅️
-                </button>
+                <button onclick="switchMode('matchCase')" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md card-bounce">הבנתי! בוא נתרגל ⬅️</button>
             </div>
         </section>
 
-        <!-- MODE 2: MATCH UPPER & LOWER (גדולה וקטנה) -->
+        <!-- MODE 2: MATCH CASE -->
         <section id="section-matchCase" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="matchProgressText" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 10</span>
-                <button onclick="speakCurrentTarget()" class="flex items-center gap-1.5 text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition">
-                    <span>🔊</span> השמע אות
-                </button>
+                <button onclick="speakCurrentTarget()" class="flex items-center gap-1.5 text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition"><span>🔊</span> השמע אות</button>
             </div>
-
             <div class="text-center my-2">
                 <h2 id="matchPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-3">מצא את האות הקטנה שמתאימה לאות:</h2>
                 <div onclick="speakCurrentTarget()" class="cursor-pointer mx-auto w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-b from-indigo-500 to-indigo-700 text-white shadow-xl flex flex-col items-center justify-center border-4 border-indigo-300 card-bounce">
                     <span id="matchTargetLetter" class="english-letter text-7xl sm:text-8xl font-bold leading-none select-none">A</span>
-                    <span id="matchTargetHint" class="text-xs text-indigo-100 mt-2 font-medium">לחץ לשמיעה 🔊</span>
+                    <span class="text-xs text-indigo-100 mt-2 font-medium">לחץ לשמיעה 🔊</span>
                 </div>
             </div>
-
             <div id="matchOptionsGrid" class="w-full max-w-xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-4 mb-2"></div>
         </section>
 
-        <!-- MODE 3: FIND THE LETTER (זהה את האות) -->
+        <!-- MODE 3: FIND LETTER -->
         <section id="section-findLetter" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="findProgressText" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 10</span>
-                <button onclick="toggleFindHint()" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1 rounded-full transition">
-                    💡 רמז לעומר
-                </button>
+                <button onclick="toggleFindHint()" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1 rounded-full transition">💡 רמז לעומר</button>
             </div>
-
             <div class="text-center my-3 flex flex-col items-center">
                 <button onclick="playFindAudioPrompt()" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 text-white shadow-lg flex flex-col items-center justify-center border-4 border-amber-200 card-bounce mb-3">
-                    <span class="text-4xl sm:text-5xl">🔊</span>
-                    <span class="text-xs font-bold mt-1">השמע שוב</span>
+                    <span class="text-4xl sm:text-5xl">🔊</span><span class="text-xs font-bold mt-1">השמע שוב</span>
                 </button>
                 <h2 id="findInstructionText" class="text-2xl sm:text-3xl font-extrabold text-slate-800">איפה האות הגדולה...</h2>
                 <p id="findSubHint" class="text-slate-500 text-sm mt-1">לחץ על האות הנכונה למטה</p>
             </div>
-
             <div id="findOptionsGrid" class="w-full max-w-xl grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-2 mb-2"></div>
         </section>
 
-        <!-- MODE 4: PAIRS BOARD (לוח זוגות) -->
+        <!-- MODE 4: PAIRS -->
         <section id="section-pairs" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="text-center mb-3">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">מצא את כל הזוגות! 🧩</h2>
                 <p class="text-slate-600 text-sm">לחץ על אות גדולה ואז על האות הקטנה המתאימה לה כדי להעלים אותן מהלוח</p>
             </div>
-
             <div id="pairsBoardGrid" class="w-full max-w-2xl grid grid-cols-5 gap-2.5 sm:gap-4 my-auto"></div>
-
             <div class="mt-4 flex items-center justify-between w-full max-w-2xl">
                 <span id="pairsRemainingText" class="text-sm font-bold text-slate-600">נשארו: 5 זוגות</span>
-                <button onclick="initPairsGame()" class="text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition">
-                    🔄 ערבב מחדש
-                </button>
+                <button onclick="initPairsGame()" class="text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition">🔄 ערבב מחדש</button>
             </div>
         </section>
 
-        <!-- MODE 5: VOCABULARY EXPLORER (אוצר מילים למבחן) -->
+        <!-- MODE 5: VOCAB EXPLORER -->
         <section id="section-vocab" class="hidden w-full flex-1 flex flex-col justify-between">
             <div class="text-center mb-3">
                 <h2 class="text-2xl font-extrabold text-slate-800 mb-1">אוצר המילים של עומר למבחן! 🗣️</h2>
                 <p class="text-slate-600 text-sm">בחר נושא ולחץ על כל כרטיסייה כדי לשמוע את המילה באנגלית ולראות אותיות קטנות, גדולות ותרגום</p>
             </div>
-
             <div id="vocabCategoryTabs" class="flex flex-wrap justify-center gap-1.5 mb-4"></div>
             <div id="vocabGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[380px] overflow-y-auto p-1"></div>
         </section>
 
-        <!-- MODE 5B: FULL 54-WORD VOCABULARY QUIZ (תרגול ייעודי ל-54 מילים) -->
+        <!-- MODE 5B: VOCAB QUIZ -->
         <section id="section-vocabQuiz" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="vocabQuizProgress" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">מילה 1 מתוך 54</span>
-                <button onclick="initVocabQuiz()" class="text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition">
-                    🔄 ערבב מחדש
-                </button>
+                <button onclick="initVocabQuiz()" class="text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full transition">🔄 ערבב מחדש</button>
             </div>
-
             <div class="text-center my-2 flex flex-col items-center w-full">
                 <p class="text-sm sm:text-base font-bold text-slate-600 mb-3">הקשב למילה ובחר את הפירוש הנכון בעברית:</p>
-                
                 <div onclick="replayVocabQuizWord()" class="cursor-pointer bg-gradient-to-b from-indigo-50 to-blue-50 border-4 border-indigo-200 rounded-3xl px-8 py-5 shadow-md card-bounce flex flex-col items-center min-w-[220px]">
                     <div class="flex items-center gap-2 mb-1">
                         <span class="text-2xl">🔊</span>
@@ -318,262 +232,186 @@
                     <span id="vocabQuizUpper" class="english-letter text-lg sm:text-xl font-bold text-indigo-600 tracking-wider">DOG</span>
                 </div>
             </div>
-
             <div id="vocabQuizOptions" class="w-full max-w-2xl grid grid-cols-2 gap-3 sm:gap-4 mt-4"></div>
         </section>
 
-        <!-- MODE 6: LISTENING COMPREHENSION (הבנת הנשמע: מילה + אות פותחת) -->
+        <!-- MODE 6: LISTENING -->
         <section id="section-listenWord" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="listenWordProgress" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 10</span>
                 <span id="listenWordBadge" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">הקף את התמונה</span>
             </div>
-
             <div class="text-center my-2 flex flex-col items-center">
                 <button onclick="replayListenWord()" class="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-600 text-white shadow-lg flex flex-col items-center justify-center border-4 border-emerald-200 card-bounce mb-3">
-                    <span class="text-4xl">🔊</span>
-                    <span class="text-xs font-bold mt-1">השמע מילה</span>
+                    <span class="text-4xl">🔊</span><span class="text-xs font-bold mt-1">השמע מילה</span>
                 </button>
                 <h2 id="listenWordPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800">הקשב למילה ובחר את התמונה המתאימה!</h2>
                 <p id="listenWordSub" class="text-slate-500 text-xs sm:text-sm mt-1">לחץ על הכפתור הירוק לשמיעה חוזרת</p>
             </div>
-
             <div id="listenWordOptions" class="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
         </section>
 
-        <!-- MODE 7: READING & MATCHING (קריאה והתאמה לתמונה + I have / look) -->
+        <!-- MODE 7: READING -->
         <section id="section-readWord" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="readWordProgress" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 10</span>
-                <button onclick="speakCurrentReadWord()" class="flex items-center gap-1 text-xs sm:text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition">
-                    <span>🔊</span> הקרא לי עזרה
-                </button>
+                <button onclick="speakCurrentReadWord()" class="flex items-center gap-1 text-xs sm:text-sm font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-full transition"><span>🔊</span> הקרא לי עזרה</button>
             </div>
-
             <div class="text-center my-2 w-full">
                 <p class="text-sm sm:text-base font-bold text-slate-600 mb-2">קרא את המילה או המשפט באנגלית ובחר את התמונה המתאימה:</p>
-                <div onclick="speakCurrentReadWord()" class="cursor-pointer inline-block bg-gradient-to-r from-blue-50 to-indigo-50 border-4 border-indigo-200 rounded-3xl px-8 py-4 shadow-md card-bounce">
+                <div class="inline-block bg-gradient-to-r from-blue-50 to-indigo-50 border-4 border-indigo-200 rounded-3xl px-8 py-4 shadow-md">
                     <span id="readWordTargetText" class="english-letter text-3xl sm:text-5xl font-bold text-indigo-900">dog</span>
                 </div>
             </div>
-
             <div id="readWordOptions" class="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
         </section>
 
-        <!-- MODE 8: WRITING & NAME PRACTICE (כתיבה: גדולות לקטנות + שם פרטי) -->
+        <!-- MODE 8: WRITING -->
         <section id="section-writeWord" class="hidden w-full flex-1 flex flex-col justify-between items-center">
             <div class="w-full flex items-center justify-between mb-2">
                 <span id="writeWordProgress" class="text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">שאלה 1 מתוך 8</span>
                 <span id="writeWordTypeBadge" class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">אותיות קטנות</span>
             </div>
-
             <div class="text-center my-2 w-full max-w-lg">
                 <h2 id="writeWordPrompt" class="text-xl sm:text-2xl font-extrabold text-slate-800 mb-2">כתוב את המילה באותיות קטנות:</h2>
-                <div id="writeWordCard" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-4 flex items-center justify-center gap-4">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-4 flex items-center justify-center gap-4">
                     <span id="writeWordEmoji" class="text-4xl">🐶</span>
                     <span id="writeWordDisplay" class="english-letter text-4xl sm:text-5xl font-bold text-slate-800 tracking-wider">DOG</span>
-                    <button onclick="speakCurrentWriteWord()" class="bg-white p-2 rounded-full shadow-sm text-lg">🔊</button>
+                    <button id="writeWordSpeakBtn" onclick="speakCurrentWriteWord()" class="bg-white p-2 rounded-full shadow-sm text-lg">🔊</button>
                 </div>
-
                 <div class="flex flex-col items-center gap-3">
                     <input type="text" id="writeWordInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="הקלד כאן באנגלית..." class="english-input w-full max-w-xs text-center text-3xl font-bold py-3 px-4 rounded-2xl border-4 border-indigo-300 focus:border-indigo-600 bg-white shadow-inner text-slate-800" onkeydown="if(event.key==='Enter') checkWriteAnswer()">
-                    
-                    <div id="writeHintButtons" class="flex flex-wrap justify-center gap-1.5"></div>
-
-                    <button onclick="checkWriteAnswer()" class="w-full max-w-xs py-3 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold text-lg shadow-lg card-bounce">
-                        ✅ בדוק תשובה
-                    </button>
+                    <div id="writeHintButtons" class="flex flex-wrap justify-center gap-1.5" dir="ltr"></div>
+                    <button onclick="checkWriteAnswer()" class="w-full max-w-xs py-3 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold text-lg shadow-lg card-bounce">✅ בדוק תשובה</button>
                 </div>
             </div>
         </section>
 
-        <!-- Celebration Modal Overlay -->
+        <!-- Celebration -->
         <div id="celebrationModal" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md z-20 flex flex-col items-center justify-center p-6 text-center animate-pop">
             <div class="text-6xl mb-3">🏆</div>
             <h2 id="modalTitle" class="text-3xl font-extrabold text-indigo-900 mb-2">כל הכבוד עומר!</h2>
-            <p id="modalSubtitle" class="text-lg text-slate-600 mb-6 max-w-md">סיימת את הסבב בהצלחה! אתה ממש מוכן למבחן באנגלית!</p>
+            <p id="modalSubtitle" class="text-lg text-slate-600 mb-6 max-w-md">סיימת את הסבב בהצלחה!</p>
             <div class="flex flex-wrap gap-3 justify-center">
-                <button onclick="restartCurrentMode()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg card-bounce text-lg">
-                    🔁 שחק שוב
-                </button>
-                <button onclick="nextSuggestedMode()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-2xl shadow-lg card-bounce text-lg">
-                    🚀 למשחק הבא
-                </button>
+                <button onclick="restartCurrentMode()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg card-bounce text-lg">🔁 שחק שוב</button>
+                <button onclick="nextSuggestedMode()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-2xl shadow-lg card-bounce text-lg">🚀 למשחק הבא</button>
             </div>
         </div>
-
     </main>
 
-    <!-- Footer Quick Progress Bar of Letters Mastered -->
     <footer class="w-full max-w-4xl mt-5 bg-white/80 backdrop-blur-sm rounded-2xl p-3 px-5 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
         <span class="font-bold">האותיות של עומר למבחן:</span>
         <div class="flex items-center gap-2 sm:gap-4">
             <button onclick="speakLetter('A', 'Apple')" class="english-letter font-bold text-base sm:text-lg bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1 rounded-xl border border-red-200 transition">A a</button>
-            <button onclick="speakLetter('B', 'Balloon')" class="english-letter font-bold text-base sm:text-lg bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-xl border border-blue-200 transition">B b</button>
-            <button onclick="speakLetter('N', 'Nest')" class="english-letter font-bold text-base sm:text-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded-xl border border-emerald-200 transition">N n</button>
+            <button onclick="speakLetter('B', 'Book')" class="english-letter font-bold text-base sm:text-lg bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-xl border border-blue-200 transition">B b</button>
+            <button onclick="speakLetter('N', 'Nose')" class="english-letter font-bold text-base sm:text-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded-xl border border-emerald-200 transition">N n</button>
             <button onclick="speakLetter('D', 'Dog')" class="english-letter font-bold text-base sm:text-lg bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1 rounded-xl border border-amber-200 transition">D d</button>
-            <button onclick="speakLetter('G', 'Guitar')" class="english-letter font-bold text-base sm:text-lg bg-purple-50 hover:bg-purple-100 text-purple-700 px-3 py-1 rounded-xl border border-purple-200 transition">G g</button>
+            <button onclick="speakLetter('G', 'Gift')" class="english-letter font-bold text-base sm:text-lg bg-purple-50 hover:bg-purple-100 text-purple-700 px-3 py-1 rounded-xl border border-purple-200 transition">G g</button>
         </div>
     </footer>
 
     <script>
-        // --- DATA 1: THE 5 LETTERS (A, B, N, D, G) ---
+        // ==========================================
+        // SETTINGS - שינוי שם הילד כאן בלבד
+        // ==========================================
+        const CHILD_NAME_EN = 'Omer';
+        const CHILD_NAME_HE = 'עומר';
+
+        // ==========================================
+        // DATA 1: THE 5 LETTERS
+        // ==========================================
         const LETTERS_DATA = [
-            {
-                id: 'A',
-                upper: 'A',
-                lower: 'a',
-                hebrewName: 'אֵיי',
-                audioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/a--_us_1.mp3',
-                wordAudioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/apple--_us_1.mp3',
-                ttsPhonetic: 'A.',
-                word: 'Apple',
-                wordHeb: 'תפוח',
-                emoji: '🍎',
-                tip: 'A גדולה נראית כמו אוהל משולש, ו-a קטנה כמו תפוח עגול עם עלה בצד!',
-                color: 'from-rose-400 to-red-500',
-                lightBg: 'bg-rose-50',
-                borderColor: 'border-rose-300',
-                textColor: 'text-rose-700'
-            },
-            {
-                id: 'B',
-                upper: 'B',
-                lower: 'b',
-                hebrewName: 'בִּי',
-                audioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/b--_us_1.mp3',
-                wordAudioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/balloon--_us_1.mp3',
-                ttsPhonetic: 'B.',
-                word: 'Balloon',
-                wordHeb: 'בלון',
-                emoji: '🎈',
-                tip: 'ל-B גדולה יש 2 בטנים לימין, ול-b קטנה יש בטן אחת לימין!',
-                color: 'from-blue-400 to-indigo-500',
-                lightBg: 'bg-blue-50',
-                borderColor: 'border-blue-300',
-                textColor: 'text-blue-700'
-            },
-            {
-                id: 'N',
-                upper: 'N',
-                lower: 'n',
-                hebrewName: 'אֵן',
-                audioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/n--_us_1.mp3',
-                wordAudioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/nest--_us_1.mp3',
-                ttsPhonetic: 'N.',
-                word: 'Nest',
-                wordHeb: 'קן לציפור',
-                emoji: '🪺',
-                tip: 'N גדולה עם קווים ישרים, ו-n קטנה נראית כמו שער או מנהרה קטנה!',
-                color: 'from-emerald-400 to-teal-500',
-                lightBg: 'bg-emerald-50',
-                borderColor: 'border-emerald-300',
-                textColor: 'text-emerald-700'
-            },
-            {
-                id: 'D',
-                upper: 'D',
-                lower: 'd',
-                hebrewName: 'דִּי',
-                audioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/d--_us_1.mp3',
-                wordAudioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/dog--_us_1.mp3',
-                ttsPhonetic: 'D.',
-                word: 'Dog',
-                wordHeb: 'כלב',
-                emoji: '🐶',
-                tip: 'שים לב! ל-d קטנה הבטן פונה שמאלה (הפוך מ-b)!',
-                color: 'from-amber-400 to-orange-500',
-                lightBg: 'bg-amber-50',
-                borderColor: 'border-amber-300',
-                textColor: 'text-amber-700'
-            },
-            {
-                id: 'G',
-                upper: 'G',
-                lower: 'g',
-                hebrewName: 'ג׳ִי',
-                audioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/g--_us_1.mp3',
-                wordAudioUrl: 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/guitar--_us_1.mp3',
-                ttsPhonetic: 'G.',
-                word: 'Guitar',
-                wordHeb: 'גיטרה',
-                emoji: '🎸',
-                tip: 'ל-g קטנה יש עיגול למעלה וזנב עגול שיורד למטה כמו וו!',
-                color: 'from-purple-400 to-fuchsia-500',
-                lightBg: 'bg-purple-50',
-                borderColor: 'border-purple-300',
-                textColor: 'text-purple-700'
-            }
+            { id: 'A', upper: 'A', lower: 'a', hebrewName: 'אֵיי', word: 'Apple', wordHeb: 'תפוח', emoji: '🍎',
+              tip: 'A גדולה נראית כמו אוהל משולש, ו-a קטנה כמו תפוח עגול עם עלה בצד!',
+              lightBg: 'bg-rose-50', borderColor: 'border-rose-300', textColor: 'text-rose-700' },
+            { id: 'B', upper: 'B', lower: 'b', hebrewName: 'בִּי', word: 'Book', wordHeb: 'ספר', emoji: '📖',
+              tip: 'ל-B גדולה יש 2 בטנים לימין, ול-b קטנה יש בטן אחת לימין!',
+              lightBg: 'bg-blue-50', borderColor: 'border-blue-300', textColor: 'text-blue-700' },
+            { id: 'N', upper: 'N', lower: 'n', hebrewName: 'אֵן', word: 'Nose', wordHeb: 'אף', emoji: '👃',
+              tip: 'N גדולה עם קווים ישרים, ו-n קטנה נראית כמו שער או מנהרה קטנה!',
+              lightBg: 'bg-emerald-50', borderColor: 'border-emerald-300', textColor: 'text-emerald-700' },
+            { id: 'D', upper: 'D', lower: 'd', hebrewName: 'דִּי', word: 'Dog', wordHeb: 'כלב', emoji: '🐶',
+              tip: 'שים לב! ל-d קטנה הבטן פונה שמאלה (הפוך מ-b)!',
+              lightBg: 'bg-amber-50', borderColor: 'border-amber-300', textColor: 'text-amber-700' },
+            { id: 'G', upper: 'G', lower: 'g', hebrewName: 'ג׳ִי', word: 'Gift', wordHeb: 'מתנה', emoji: '🎁',
+              tip: 'ל-g קטנה יש עיגול למעלה וזנב עגול שיורד למטה כמו וו!',
+              lightBg: 'bg-purple-50', borderColor: 'border-purple-300', textColor: 'text-purple-700' }
         ];
 
-        // --- DATA 2: EXACT 54 EXAM VOCABULARY ITEMS ---
+        // ==========================================
+        // DATA 2: 54 EXAM WORDS
+        // group = מילים שהתמונה שלהן דומה, כדי שלא יופיעו יחד כאפשרויות
+        // swatch = צבע אמיתי במקום אימוג'י
+        // ==========================================
         const EXAM_VOCABULARY = [
             // People & Family (11)
-            { word: 'boy', hebrew: 'ילד', emoji: '👦', category: 'family', startsWith: 'B' },
-            { word: 'girl', hebrew: 'ילדה', emoji: '👧', category: 'family', startsWith: 'G' },
-            { word: 'mom', hebrew: 'אמא', emoji: '👩', category: 'family', startsWith: '' },
-            { word: 'dad', hebrew: 'אבא', emoji: '👨', category: 'family', startsWith: 'D' },
-            { word: 'man', hebrew: 'איש', emoji: '🧔', category: 'family', startsWith: '' },
-            { word: 'woman', hebrew: 'אישה', emoji: '👩‍🦱', category: 'family', startsWith: '' },
-            { word: 'baby', hebrew: 'תינוק', emoji: '👶', category: 'family', startsWith: 'B' },
-            { word: 'sister', hebrew: 'אחות', emoji: '👧‍🦰', category: 'family', startsWith: '' },
-            { word: 'brother', hebrew: 'אח', emoji: '👦‍🦱', category: 'family', startsWith: 'B' },
-            { word: 'grandma', hebrew: 'סבתא', emoji: '👵', category: 'family', startsWith: 'G' },
-            { word: 'grandpa', hebrew: 'סבא', emoji: '👴', category: 'family', startsWith: 'G' },
-
+            { word: 'boy', hebrew: 'ילד', emoji: '👦', category: 'family', group: 'boy' },
+            { word: 'girl', hebrew: 'ילדה', emoji: '👧', category: 'family', group: 'girl' },
+            { word: 'mom', hebrew: 'אמא', emoji: '👩', category: 'family', group: 'woman' },
+            { word: 'dad', hebrew: 'אבא', emoji: '👨', category: 'family', group: 'man' },
+            { word: 'man', hebrew: 'איש', emoji: '🧔', category: 'family', group: 'man' },
+            { word: 'woman', hebrew: 'אישה', emoji: '👩‍🦱', category: 'family', group: 'woman' },
+            { word: 'baby', hebrew: 'תינוק', emoji: '👶', category: 'family' },
+            { word: 'sister', hebrew: 'אחות', emoji: '👧', category: 'family', group: 'girl' },
+            { word: 'brother', hebrew: 'אח', emoji: '👦', category: 'family', group: 'boy' },
+            { word: 'grandma', hebrew: 'סבתא', emoji: '👵', category: 'family' },
+            { word: 'grandpa', hebrew: 'סבא', emoji: '👴', category: 'family' },
             // Animals & Food (4)
-            { word: 'dog', hebrew: 'כלב', emoji: '🐶', category: 'animals', startsWith: 'D' },
-            { word: 'cat', hebrew: 'חתול', emoji: '🐱', category: 'animals', startsWith: '' },
-            { word: 'duck', hebrew: 'ברווז', emoji: '🦆', category: 'animals', startsWith: 'D' },
-            { word: 'apple', hebrew: 'תפוח', emoji: '🍎', category: 'animals', startsWith: 'A' },
-
+            { word: 'dog', hebrew: 'כלב', emoji: '🐶', category: 'animals' },
+            { word: 'cat', hebrew: 'חתול', emoji: '🐱', category: 'animals' },
+            { word: 'duck', hebrew: 'ברווז', emoji: '🦆', category: 'animals' },
+            { word: 'apple', hebrew: 'תפוח', emoji: '🍎', category: 'animals' },
             // Colors (8)
-            { word: 'black', hebrew: 'שחור', emoji: '⬛', category: 'colors', startsWith: 'B' },
-            { word: 'white', hebrew: 'לבן', emoji: '⬜', category: 'colors', startsWith: '' },
-            { word: 'red', hebrew: 'אדום', emoji: '🟥', category: 'colors', startsWith: '' },
-            { word: 'blue', hebrew: 'כחול', emoji: '🟦', category: 'colors', startsWith: 'B' },
-            { word: 'green', hebrew: 'ירוק', emoji: '🟩', category: 'colors', startsWith: 'G' },
-            { word: 'yellow', hebrew: 'צהוב', emoji: '🟨', category: 'colors', startsWith: '' },
-            { word: 'orange', hebrew: 'כתום', emoji: '🟧', category: 'colors', startsWith: '' },
-            { word: 'gray', hebrew: 'אפור', emoji: '🩶', category: 'colors', startsWith: 'G' },
-
+            { word: 'black', hebrew: 'שחור', swatch: '#111827', category: 'colors', group: 'color' },
+            { word: 'white', hebrew: 'לבן', swatch: '#ffffff', category: 'colors', group: 'color' },
+            { word: 'red', hebrew: 'אדום', swatch: '#ef4444', category: 'colors', group: 'color' },
+            { word: 'blue', hebrew: 'כחול', swatch: '#3b82f6', category: 'colors', group: 'color' },
+            { word: 'green', hebrew: 'ירוק', swatch: '#22c55e', category: 'colors', group: 'color' },
+            { word: 'yellow', hebrew: 'צהוב', swatch: '#facc15', category: 'colors', group: 'color' },
+            { word: 'orange', hebrew: 'כתום', swatch: '#f97316', category: 'colors', group: 'color' },
+            { word: 'gray', hebrew: 'אפור', swatch: '#9ca3af', category: 'colors', group: 'color' },
             // Numbers 0-12 (13)
-            { word: 'zero', hebrew: 'אפס (0)', emoji: '0️⃣', category: 'numbers', startsWith: '' },
-            { word: 'one', hebrew: 'אחת (1)', emoji: '1️⃣', category: 'numbers', startsWith: '' },
-            { word: 'two', hebrew: 'שתיים (2)', emoji: '2️⃣', category: 'numbers', startsWith: '' },
-            { word: 'three', hebrew: 'שלוש (3)', emoji: '3️⃣', category: 'numbers', startsWith: '' },
-            { word: 'four', hebrew: 'ארבע (4)', emoji: '4️⃣', category: 'numbers', startsWith: '' },
-            { word: 'five', hebrew: 'חמש (5)', emoji: '5️⃣', category: 'numbers', startsWith: '' },
-            { word: 'six', hebrew: 'שש (6)', emoji: '6️⃣', category: 'numbers', startsWith: '' },
-            { word: 'seven', hebrew: 'שבע (7)', emoji: '7️⃣', category: 'numbers', startsWith: '' },
-            { word: 'eight', hebrew: 'שמונה (8)', emoji: '8️⃣', category: 'numbers', startsWith: '' },
-            { word: 'nine', hebrew: 'תשע (9)', emoji: '9️⃣', category: 'numbers', startsWith: 'N' },
-            { word: 'ten', hebrew: 'עשר (10)', emoji: '🔟', category: 'numbers', startsWith: '' },
-            { word: 'eleven', hebrew: 'אחת עשרה (11)', emoji: '1️⃣1️⃣', category: 'numbers', startsWith: '' },
-            { word: 'twelve', hebrew: 'שתים עשרה (12)', emoji: '1️⃣2️⃣', category: 'numbers', startsWith: '' },
-
+            { word: 'zero', hebrew: 'אפס (0)', emoji: '0️⃣', category: 'numbers' },
+            { word: 'one', hebrew: 'אחת (1)', emoji: '1️⃣', category: 'numbers' },
+            { word: 'two', hebrew: 'שתיים (2)', emoji: '2️⃣', category: 'numbers' },
+            { word: 'three', hebrew: 'שלוש (3)', emoji: '3️⃣', category: 'numbers' },
+            { word: 'four', hebrew: 'ארבע (4)', emoji: '4️⃣', category: 'numbers' },
+            { word: 'five', hebrew: 'חמש (5)', emoji: '5️⃣', category: 'numbers' },
+            { word: 'six', hebrew: 'שש (6)', emoji: '6️⃣', category: 'numbers' },
+            { word: 'seven', hebrew: 'שבע (7)', emoji: '7️⃣', category: 'numbers' },
+            { word: 'eight', hebrew: 'שמונה (8)', emoji: '8️⃣', category: 'numbers' },
+            { word: 'nine', hebrew: 'תשע (9)', emoji: '9️⃣', category: 'numbers' },
+            { word: 'ten', hebrew: 'עשר (10)', emoji: '🔟', category: 'numbers' },
+            { word: 'eleven', hebrew: 'אחת עשרה (11)', emoji: '1️⃣1️⃣', category: 'numbers' },
+            { word: 'twelve', hebrew: 'שתים עשרה (12)', emoji: '1️⃣2️⃣', category: 'numbers' },
             // Objects, Body & Home (11)
-            { word: 'bag', hebrew: 'תיק', emoji: '🎒', category: 'objects', startsWith: 'B' },
-            { word: 'book', hebrew: 'ספר', emoji: '📖', category: 'objects', startsWith: 'B' },
-            { word: 'box', hebrew: 'קופסה', emoji: '📦', category: 'objects', startsWith: 'B' },
-            { word: 'notebook', hebrew: 'מחברת', emoji: '📓', category: 'objects', startsWith: 'N' },
-            { word: 'computer', hebrew: 'מחשב', emoji: '💻', category: 'objects', startsWith: '' },
-            { word: 'desk', hebrew: 'שולחן כתיבה', emoji: '', category: 'objects', startsWith: 'D' },
-            { word: 'gift', hebrew: 'מתנה', emoji: '🎁', category: 'objects', startsWith: 'G' },
-            { word: 'door', hebrew: 'דלת', emoji: '🚪', category: 'objects', startsWith: 'D' },
-            { word: 'house', hebrew: 'בית', emoji: '🏠', category: 'objects', startsWith: '' },
-            { word: 'nose', hebrew: 'אף', emoji: '👃', category: 'objects', startsWith: 'N' },
-            { word: 'mouth', hebrew: 'פה', emoji: '👄', category: 'objects', startsWith: '' },
-
+            { word: 'bag', hebrew: 'תיק', emoji: '🎒', category: 'objects' },
+            { word: 'book', hebrew: 'ספר', emoji: '📖', category: 'objects', group: 'book' },
+            { word: 'box', hebrew: 'קופסה', emoji: '📦', category: 'objects' },
+            { word: 'notebook', hebrew: 'מחברת', emoji: '📓', category: 'objects', group: 'book' },
+            { word: 'computer', hebrew: 'מחשב', emoji: '💻', category: 'objects' },
+            { word: 'desk', hebrew: 'שולחן כתיבה', html: '<svg viewBox="0 0 64 64" width="1em" height="1em" style="display:inline-block"><rect x="15" y="9" width="13" height="11" rx="1.5" fill="#60a5fa"/><rect x="4" y="20" width="56" height="7" rx="2" fill="#a16207"/><rect x="8" y="27" width="6" height="30" fill="#854d0e"/><rect x="50" y="27" width="6" height="30" fill="#854d0e"/><rect x="30" y="27" width="20" height="13" fill="#ca8a04"/><circle cx="40" cy="33.5" r="1.8" fill="#422006"/></svg>', category: 'objects' },
+            { word: 'gift', hebrew: 'מתנה', emoji: '🎁', category: 'objects' },
+            { word: 'door', hebrew: 'דלת', emoji: '🚪', category: 'objects' },
+            { word: 'house', hebrew: 'בית', emoji: '🏠', category: 'objects' },
+            { word: 'nose', hebrew: 'אף', emoji: '👃', category: 'objects' },
+            { word: 'mouth', hebrew: 'פה', emoji: '👄', category: 'objects' },
             // Adjectives, Actions & Key Phrases (7)
-            { word: 'big', hebrew: 'גדול', emoji: '', category: 'phrases', startsWith: 'B' },
-            { word: 'small', hebrew: 'קטן', emoji: '', category: 'phrases', startsWith: '' },
-            { word: 'sad', hebrew: 'עצוב', emoji: '😢', category: 'phrases', startsWith: '' },
-            { word: 'bad', hebrew: 'רע / לא טוב', emoji: '👎', category: 'phrases', startsWith: 'B' },
-            { word: 'help', hebrew: 'עזרה / לעזור', emoji: '🆘', category: 'phrases', startsWith: '' },
-            { word: 'I have', hebrew: 'יש לי', emoji: '🤲', category: 'phrases', startsWith: '' },
-            { word: 'look', hebrew: 'תסתכלו / להסתכל', emoji: '👀', category: 'phrases', startsWith: '' }
+            { word: 'big', hebrew: 'גדול', html: '<span style="display:inline-flex;align-items:flex-end;gap:2px"><span style="font-size:1.2em;line-height:1">🏀</span><span style="font-size:0.45em;line-height:1;opacity:.25">🏀</span></span>', category: 'phrases' },
+            { word: 'small', hebrew: 'קטן', html: '<span style="display:inline-flex;align-items:flex-end;gap:2px"><span style="font-size:1.2em;line-height:1;opacity:.25">🏀</span><span style="font-size:0.45em;line-height:1">🏀</span></span>', category: 'phrases' },
+            { word: 'sad', hebrew: 'עצוב', emoji: '😢', category: 'phrases', group: 'feel' },
+            { word: 'bad', hebrew: 'רע / לא טוב', emoji: '👎', category: 'phrases', group: 'feel' },
+            { word: 'help', hebrew: 'עזרה / לעזור', emoji: '🆘', category: 'phrases' },
+            { word: 'I have', hebrew: 'יש לי', emoji: '🤲', category: 'phrases' },
+            { word: 'look', hebrew: 'תסתכלו / להסתכל', emoji: '👀', category: 'phrases' }
         ];
+
+        // האות הפותחת מחושבת אוטומטית, רק לאותיות של המבחן
+        const EXAM_LETTERS = ['A', 'B', 'N', 'D', 'G'];
+        EXAM_VOCABULARY.forEach(v => {
+            const first = v.word[0].toUpperCase();
+            v.startsWith = (EXAM_LETTERS.includes(first) && v.word !== 'I have') ? first : '';
+        });
 
         const VOCAB_CATEGORIES = [
             { id: 'all', label: '🌟 הכל (54)' },
@@ -585,172 +423,178 @@
             { id: 'phrases', label: '💬 תארים ו-I have / look' }
         ];
 
-        // Reading sentences & short words
         const READING_ITEMS = [
-            { text: 'I have a dog', hebrew: 'יש לי כלב', emoji: '🐶', distractors: ['🐱', '🦆', '🍎'] },
-            { text: 'I have a book', hebrew: 'יש לי ספר', emoji: '📖', distractors: ['🎒', '📦', '💻'] },
-            { text: 'I have a gift', hebrew: 'יש לי מתנה', emoji: '🎁', distractors: ['🎈', '🍎', '🏠'] },
-            { text: 'look! a cat', hebrew: 'תסתכלו! חתול', emoji: '🐱', distractors: ['🐶', '🦆', '👦'] },
-            { text: 'look! a duck', hebrew: 'תסתכלו! ברווז', emoji: '🦆', distractors: ['🐶', '🐱', '🍎'] },
+            { text: 'I have a dog.', hebrew: 'יש לי כלב', emoji: '🐶', distractors: ['🐱', '🦆', '🍎'] },
+            { text: 'I have a book.', hebrew: 'יש לי ספר', emoji: '📖', distractors: ['🎒', '📦', '💻'] },
+            { text: 'I have a gift.', hebrew: 'יש לי מתנה', emoji: '🎁', distractors: ['🎒', '🍎', '🏠'] },
+            { text: 'I have a bag.', hebrew: 'יש לי תיק', emoji: '🎒', distractors: ['📦', '🎁', '📖'] },
+            { text: 'Look! A cat.', hebrew: 'תסתכלו! חתול', emoji: '🐱', distractors: ['🐶', '🦆', '👦'] },
+            { text: 'Look! A duck.', hebrew: 'תסתכלו! ברווז', emoji: '🦆', distractors: ['🐶', '🐱', '🍎'] },
+            { text: 'Look! A baby.', hebrew: 'תסתכלו! תינוק', emoji: '👶', distractors: ['👵', '👴', '🐱'] },
             { text: 'bag', hebrew: 'תיק', emoji: '🎒', distractors: ['📖', '📦', '📓'] },
             { text: 'box', hebrew: 'קופסה', emoji: '📦', distractors: ['🎁', '🎒', '🚪'] },
-            { text: 'dad', hebrew: 'אבא', emoji: '👨', distractors: ['👩', '👵', '👴'] },
-            { text: 'mom', hebrew: 'אמא', emoji: '👩', distractors: ['👨', '👧', '👦'] },
-            { text: 'sad', hebrew: 'עצוב', emoji: '😢', distractors: ['👎', '🏠', '👀'] },
+            { text: 'dad', hebrew: 'אבא', emoji: '👨', distractors: ['👩', '👵', '👶'] },
+            { text: 'mom', hebrew: 'אמא', emoji: '👩', distractors: ['👨', '👴', '👶'] },
+            { text: 'sad', hebrew: 'עצוב', emoji: '😢', distractors: ['🐶', '🏠', '👀'] },
             { text: 'door', hebrew: 'דלת', emoji: '🚪', distractors: ['🏠', '💻', '🎁'] },
             { text: 'house', hebrew: 'בית', emoji: '🏠', distractors: ['🚪', '🍎', '🎒'] }
         ];
 
-        // Writing items
-        const WRITING_ITEMS = [
-            { type: 'name', prompt: 'כתוב את השם הפרטי שלך באנגלית (התחל באות גדולה!):', hintEmoji: '👑', display: 'עומר -> O _ _ _', answer: 'Omer', audio: 'Omer' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '🐶', display: 'DOG', answer: 'dog', audio: 'dog' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '🎒', display: 'BAG', answer: 'bag', audio: 'bag' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '👨', display: 'DAD', answer: 'dad', audio: 'dad' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '👎', display: 'BAD', answer: 'bad', audio: 'bad' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '👦', display: 'BOY', answer: 'boy', audio: 'boy' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '🟥', display: 'RED', answer: 'red', audio: 'red' },
-            { type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', hintEmoji: '🔟', display: 'TEN', answer: 'ten', audio: 'ten' }
-        ];
-
         const PRAISES = [
-            "כל הכבוד עומר! 🌟",
-            "אלוף העולם! 🏆",
-            "בול פגיעה, עומר! 🎯",
-            "מדהים! תמשיך ככה! 🚀",
-            "איזה תותח אתה עומר! 🔥",
-            "מצוין! אתה לגמרי שולט בזה! ✨"
+            "כל הכבוד עומר! 🌟", "אלוף העולם! 🏆", "בול פגיעה, עומר! 🎯",
+            "מדהים! תמשיך ככה! 🚀", "איזה תותח אתה עומר! 🔥", "מצוין! אתה לגמרי שולט בזה! ✨"
         ];
 
-        // --- STATE ---
+        // ==========================================
+        // STATE
+        // ==========================================
         let currentMode = 'learn';
-        let score = 0;
-        let streak = 0;
+        let score = 0, streak = 0;
         let isWaitingNext = false;
 
-        let matchQueue = [];
-        let matchIndex = 0;
-        let currentMatchQuestion = null;
-
-        let findQueue = [];
-        let findIndex = 0;
-        let currentFindQuestion = null;
-
-        let selectedPairCard = null;
-        let matchedPairsCount = 0;
-
+        let matchQueue = [], matchIndex = 0, currentMatchQuestion = null;
+        let findQueue = [], findIndex = 0, currentFindQuestion = null;
+        let selectedPairCard = null, matchedPairsCount = 0;
         let activeVocabCategory = 'all';
+        let vocabQuizQueue = [], vocabQuizIndex = 0, currentVocabQuizQ = null;
+        let listenWordQueue = [], listenWordIndex = 0, currentListenWordQ = null;
+        let readWordQueue = [], readWordIndex = 0, currentReadWordQ = null;
+        let writeWordQueue = [], writeWordIndex = 0, currentWriteWordQ = null;
 
-        let vocabQuizQueue = [];
-        let vocabQuizIndex = 0;
-        let currentVocabQuizQ = null;
-
-        let listenWordQueue = [];
-        let listenWordIndex = 0;
-        let currentListenWordQ = null;
-
-        let readWordQueue = [];
-        let readWordIndex = 0;
-        let currentReadWordQ = null;
-
-        let writeWordQueue = [];
-        let writeWordIndex = 0;
-        let currentWriteWordQ = null;
-
-        // --- ROBUST AUDIO & SPEECH ENGINE ---
-        let audioCtx = null;
-        let preferredEnglishVoice = null;
-        const preloadedAudio = {};
-        let activeAudioElement = null;
-
-        function preloadAudioFiles() {
-            LETTERS_DATA.forEach(item => {
-                if (item.audioUrl && !preloadedAudio[item.id]) {
-                    const a = new Audio(item.audioUrl);
-                    a.preload = 'auto';
-                    preloadedAudio[item.id] = a;
-                }
-                if (item.wordAudioUrl && !preloadedAudio[item.word]) {
-                    const w = new Audio(item.wordAudioUrl);
-                    w.preload = 'auto';
-                    preloadedAudio[item.word] = w;
-                }
-            });
+        // טיימרים שמשויכים למשחק הנוכחי. כשעוברים משחק, הם מבוטלים
+        // (קודם: טיימר ממשחק קודם היה מקריא / קופץ חגיגה בתוך משחק אחר)
+        let roundToken = 0;
+        function later(fn, ms) {
+            const t = roundToken;
+            setTimeout(() => { if (t === roundToken) fn(); }, ms);
         }
 
-        function initAudioEngine() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) {
-                    audioCtx = new AudioContextClass();
+        // ==========================================
+        // SPEECH ENGINE (הקראה)
+        // ==========================================
+        let audioCtx = null;
+        let preferredEnglishVoice = null;
+        let speechToken = 0;
+        const liveUtterances = []; // מונע מכרום "לזרוק" הקראה באמצע (באג מוכר)
+
+        function hasSpeech() { return 'speechSynthesis' in window; }
+
+        function initAudioCtx() {
+            try {
+                if (!audioCtx) {
+                    const C = window.AudioContext || window.webkitAudioContext;
+                    if (C) audioCtx = new C();
                 }
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            preloadAudioFiles();
-            loadVoices();
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (e) {}
         }
 
         function loadVoices() {
-            if (!('speechSynthesis' in window)) return;
-            const voices = window.speechSynthesis.getVoices();
-            if (voices && voices.length > 0) {
-                preferredEnglishVoice =
-                    voices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Ava') || v.name.includes('Google') || v.name.includes('Natural'))) ||
-                    voices.find(v => v.lang === 'en-US') ||
-                    voices.find(v => v.lang.startsWith('en-US')) ||
-                    voices.find(v => v.lang.startsWith('en'));
-            }
+            if (!hasSpeech()) return;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const us = voices.filter(v => /^en[-_]US/i.test(v.lang));
+            const anyEn = voices.filter(v => /^en/i.test(v.lang));
+            const pool = us.length ? us : anyEn;
+            // עדיפות לקול מקומי (קולות "רשת" של גוגל בכרום נתקעים לעתים קרובות)
+            preferredEnglishVoice =
+                pool.find(v => v.localService && /Samantha|Ava|Allison|Susan|Zira|Aria/i.test(v.name)) ||
+                pool.find(v => v.localService) ||
+                pool[0] || null;
         }
-
-        if ('speechSynthesis' in window) {
+        if (hasSpeech()) {
+            loadVoices();
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
+        function stopSpeech() {
+            speechToken++;
+            if (hasSpeech()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        }
+
+        function speak(text, rate) {
+            if (!hasSpeech() || !text) return;
+            const synth = window.speechSynthesis;
+            const myToken = ++speechToken;
+            const busy = synth.speaking || synth.pending;
+            if (busy) { try { synth.cancel(); } catch (e) {} }
+
+            const go = (attempt) => {
+                if (myToken !== speechToken) return; // בינתיים התבקשה הקראה חדשה
+                if (!preferredEnglishVoice) loadVoices();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                if (preferredEnglishVoice) u.voice = preferredEnglishVoice;
+                u.rate = rate || 0.8;
+                u.pitch = 1;
+                u.volume = 1;
+                let started = false;
+                const cleanup = () => {
+                    const i = liveUtterances.indexOf(u);
+                    if (i > -1) liveUtterances.splice(i, 1);
+                };
+                u.onstart = () => { started = true; };
+                u.onend = cleanup;
+                u.onerror = cleanup;
+                liveUtterances.push(u);
+                try { synth.resume(); synth.speak(u); } catch (e) {}
+
+                // שומר: אם ההקראה לא התחילה תוך 1.5 שניות - המנוע נתקע. מאפסים ומנסים פעם אחת נוספת
+                setTimeout(() => {
+                    if (myToken !== speechToken || started) return;
+                    if (synth.speaking && !synth.pending) return;
+                    try { synth.cancel(); } catch (e) {}
+                    cleanup();
+                    if (attempt === 0) setTimeout(() => go(1), 150);
+                }, 1500);
+            };
+
+            // אחרי cancel חייבים הפסקה קצרה, אחרת כרום "בולע" את ההקראה הבאה
+            if (busy) setTimeout(() => go(0), 150);
+            else go(0);
+        }
+
+        function speakEnglishPhrase(phrase) { speak(phrase); }
+
+        function speakLetter(letterId, word) {
+            const L = letterId.toUpperCase();
+            speak(word ? `${L}. ${word}` : `${L}.`, 0.75);
+        }
+
         function unlockAudioAndStart() {
-            initAudioEngine();
-            playTone('correct');
-            const overlay = document.getElementById('audioUnlockOverlay');
-            if (overlay) overlay.classList.add('hidden');
-            setTimeout(() => {
-                speakLetter('A');
-            }, 250);
+            initAudioCtx();
+            loadVoices();
+            // ההקראה הראשונה חייבת לקרות ישירות בלחיצה (דרישה של אייפון)
+            speak(`Hello ${CHILD_NAME_EN}!`);
+            document.getElementById('audioUnlockOverlay').classList.add('hidden');
         }
 
         function testAudioSystem() {
-            initAudioEngine();
-            playTone('correct');
+            initAudioCtx();
             const statusEl = document.getElementById('audioStatusText');
             statusEl.textContent = "הקול פעיל! 🎵";
-            setTimeout(() => {
-                speakLetter('G', 'Guitar');
-            }, 300);
-            setTimeout(() => {
-                statusEl.textContent = "בדיקת שמע";
-            }, 3000);
+            speak(`Hello ${CHILD_NAME_EN}! G. Gift.`);
+            setTimeout(() => { statusEl.textContent = "בדיקת שמע"; }, 3000);
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopSpeech();
+        });
 
         function playTone(type) {
             try {
-                initAudioEngine();
+                initAudioCtx();
                 if (!audioCtx) return;
-
                 const now = audioCtx.currentTime;
-
                 if (type === 'correct') {
-                    const notes = [523.25, 659.25, 783.99, 1046.50];
-                    notes.forEach((freq, idx) => {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
                         const osc = audioCtx.createOscillator();
                         const gain = audioCtx.createGain();
                         osc.type = 'sine';
                         osc.frequency.setValueAtTime(freq, now + idx * 0.08);
                         gain.gain.setValueAtTime(0.22, now + idx * 0.08);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start(now + idx * 0.08);
-                        osc.stop(now + idx * 0.08 + 0.35);
+                        osc.connect(gain); gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.35);
                     });
                 } else if (type === 'wrong') {
                     const osc = audioCtx.createOscillator();
@@ -760,142 +604,43 @@
                     osc.frequency.linearRampToValueAtTime(140, now + 0.25);
                     gain.gain.setValueAtTime(0.15, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.35);
-                } else if (type === 'pop') {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(600, now);
-                    osc.frequency.exponentialRampToValueAtTime(900, now + 0.08);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.1);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.35);
                 }
             } catch (e) {}
         }
 
-        function speakWithTTSFallback(textToSpeak) {
-            if (!('speechSynthesis' in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                window.speechSynthesis.resume();
-                loadVoices();
-
-                const utter = new SpeechSynthesisUtterance(textToSpeak);
-                utter.lang = 'en-US';
-                if (preferredEnglishVoice) {
-                    utter.voice = preferredEnglishVoice;
-                }
-                utter.rate = 0.85;
-                utter.pitch = 1.05;
-                utter.volume = 1.0;
-
-                window.speechSynthesis.speak(utter);
-            } catch (err) {}
+        // ==========================================
+        // HELPERS
+        // ==========================================
+        function hasPic(item) { return !!(item.emoji || item.swatch || item.html); }
+        function picHtml(item, cls) {
+            if (item.swatch) return `<span class="swatch ${cls || ''} pointer-events-none" style="background:${item.swatch}"></span>`;
+            if (item.html) return `<span class="${cls || ''} pointer-events-none">${item.html}</span>`;
+            if (item.emoji) return `<span class="${cls || ''} pointer-events-none">${item.emoji}</span>`;
+            return '';
         }
+        function sameGroup(a, b) { return a.group && b.group && a.group === b.group; }
 
-        function speakEnglishPhrase(phrase) {
-            initAudioEngine();
-            playTone('pop');
-            if (activeAudioElement) {
-                try { activeAudioElement.pause(); activeAudioElement.currentTime = 0; } catch (e) {}
-            }
-            speakWithTTSFallback(phrase);
-        }
-
-        function speakLetter(letterId, word = '') {
-            initAudioEngine();
-            playTone('pop');
-
-            const letterUpper = letterId.toUpperCase();
-            const letterObj = LETTERS_DATA.find(l => l.id === letterUpper);
-            const fallbackText = word ? `${letterUpper}. ${word}` : `${letterUpper}.`;
-
-            if (activeAudioElement) {
-                try {
-                    activeAudioElement.pause();
-                    activeAudioElement.currentTime = 0;
-                } catch (e) {}
-            }
-            if ('speechSynthesis' in window) {
-                try { window.speechSynthesis.cancel(); } catch (e) {}
-            }
-
-            if (letterObj && letterObj.audioUrl) {
-                const audioEl = preloadedAudio[letterUpper] || new Audio(letterObj.audioUrl);
-                activeAudioElement = audioEl;
-                audioEl.currentTime = 0;
-
-                audioEl.onended = () => {
-                    if (word && letterObj.wordAudioUrl) {
-                        const wordEl = preloadedAudio[word] || new Audio(letterObj.wordAudioUrl);
-                        activeAudioElement = wordEl;
-                        wordEl.currentTime = 0;
-                        wordEl.play().catch(() => speakWithTTSFallback(word));
-                    }
-                };
-
-                audioEl.onerror = () => {
-                    speakWithTTSFallback(fallbackText);
-                };
-
-                const playPromise = audioEl.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {
-                        speakWithTTSFallback(fallbackText);
-                    });
-                }
-            } else {
-                speakWithTTSFallback(fallbackText);
-            }
-        }
-
-        document.addEventListener('pointerdown', function onFirstTap() {
-            initAudioEngine();
-            document.removeEventListener('pointerdown', onFirstTap);
-        }, { once: true });
-
-        // --- SCORE & FEEDBACK HELPERS ---
-        function updateStats(pointsDelta, resetStreak = false) {
-            if (resetStreak) {
-                streak = 0;
-            } else if (pointsDelta > 0) {
-                score += pointsDelta;
-                streak += 1;
-            }
+        function updateStats(pointsDelta, resetStreak) {
+            if (resetStreak) streak = 0;
+            else if (pointsDelta > 0) { score += pointsDelta; streak += 1; }
             document.getElementById('scoreDisplay').textContent = score;
             document.getElementById('streakDisplay').textContent = streak;
         }
 
-        function showFeedback(text, isSuccess = true) {
+        function showFeedback(text, isSuccess) {
             const banner = document.getElementById('feedbackBanner');
             banner.textContent = text;
             banner.className = `mb-4 py-2.5 px-4 rounded-2xl text-center font-extrabold text-base sm:text-lg transition-all animate-pop ${
-                isSuccess 
-                    ? 'bg-emerald-100 text-emerald-800 border-2 border-emerald-300' 
-                    : 'bg-rose-100 text-rose-800 border-2 border-rose-300'
-            }`;
+                isSuccess ? 'bg-emerald-100 text-emerald-800 border-2 border-emerald-300'
+                          : 'bg-rose-100 text-rose-800 border-2 border-rose-300'}`;
             banner.classList.remove('hidden');
         }
-
-        function hideFeedback() {
-            document.getElementById('feedbackBanner').classList.add('hidden');
-        }
+        function hideFeedback() { document.getElementById('feedbackBanner').classList.add('hidden'); }
 
         function fireConfetti() {
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 80,
-                    spread: 70,
-                    origin: { y: 0.6 }
-                });
-            }
+            if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
         }
 
         function shuffleArray(arr) {
@@ -906,15 +651,31 @@
             }
             return copy;
         }
+        function randomPraise() { return PRAISES[Math.floor(Math.random() * PRAISES.length)]; }
+        function blurActive() {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+        }
+        function markWrong(btn) {
+            playTone('wrong');
+            updateStats(0, true);
+            btn.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+            setTimeout(() => btn.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400'), 450);
+        }
 
-        // --- NAVIGATION & MODE SWITCHING ---
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+        const MODES = ['learn', 'matchCase', 'findLetter', 'pairs', 'vocab', 'vocabQuiz', 'listenWord', 'readWord', 'writeWord'];
+
         function switchMode(mode) {
+            roundToken++;
+            stopSpeech();
+            isWaitingNext = false;
             currentMode = mode;
             hideFeedback();
             document.getElementById('celebrationModal').classList.add('hidden');
 
-            const modes = ['learn', 'matchCase', 'findLetter', 'pairs', 'vocab', 'vocabQuiz', 'listenWord', 'readWord', 'writeWord'];
-            modes.forEach(m => {
+            MODES.forEach(m => {
                 const tab = document.getElementById(`tab-${m}`);
                 const sec = document.getElementById(`section-${m}`);
                 if (!tab || !sec) return;
@@ -928,27 +689,15 @@
                 }
             });
 
-            if (mode === 'learn') renderLearnCards();
-            if (mode === 'matchCase') initMatchCaseGame();
-            if (mode === 'findLetter') initFindLetterGame();
-            if (mode === 'pairs') initPairsGame();
-            if (mode === 'vocab') initVocabExplorer();
-            if (mode === 'vocabQuiz') initVocabQuiz();
-            if (mode === 'listenWord') initListenWordGame();
-            if (mode === 'readWord') initReadWordGame();
-            if (mode === 'writeWord') initWriteWordGame();
+            ({
+                learn: renderLearnCards, matchCase: initMatchCaseGame, findLetter: initFindLetterGame,
+                pairs: initPairsGame, vocab: initVocabExplorer, vocabQuiz: initVocabQuiz,
+                listenWord: initListenWordGame, readWord: initReadWordGame, writeWord: initWriteWordGame
+            })[mode]();
         }
 
-        function restartCurrentMode() {
-            switchMode(currentMode);
-        }
-
-        function nextSuggestedMode() {
-            const order = ['learn', 'matchCase', 'findLetter', 'pairs', 'vocab', 'vocabQuiz', 'listenWord', 'readWord', 'writeWord'];
-            const idx = order.indexOf(currentMode);
-            const next = order[(idx + 1) % order.length];
-            switchMode(next);
-        }
+        function restartCurrentMode() { switchMode(currentMode); }
+        function nextSuggestedMode() { switchMode(MODES[(MODES.indexOf(currentMode) + 1) % MODES.length]); }
 
         function showCelebration(title, subtitle) {
             fireConfetti();
@@ -958,23 +707,21 @@
         }
 
         // ==========================================
-        // MODE 1: LEARN CARDS (הכרת האותיות)
+        // MODE 1: LEARN
         // ==========================================
         function renderLearnCards() {
             const grid = document.getElementById('learnGrid');
             grid.innerHTML = '';
-
             LETTERS_DATA.forEach(item => {
                 const card = document.createElement('div');
                 card.className = `${item.lightBg} border-2 ${item.borderColor} rounded-3xl p-4 flex flex-col items-center justify-between text-center shadow-md card-bounce cursor-pointer`;
                 card.onclick = () => speakLetter(item.upper, item.word);
-
                 card.innerHTML = `
                     <div class="w-full flex justify-between items-center mb-1">
                         <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 ${item.textColor}">אות: ${item.hebrewName}</span>
                         <span class="text-lg">🔊</span>
                     </div>
-                    <div class="my-2 flex items-baseline justify-center gap-3">
+                    <div class="my-2 flex items-baseline justify-center gap-3" dir="ltr">
                         <span class="english-letter text-6xl font-bold text-slate-800">${item.upper}</span>
                         <span class="english-letter text-6xl font-bold ${item.textColor}">${item.lower}</span>
                     </div>
@@ -983,22 +730,18 @@
                         <div class="english-letter font-bold text-slate-800 text-base">${item.word}</div>
                         <div class="text-xs text-slate-500">${item.wordHeb}</div>
                     </div>
-                    <p class="text-xs text-slate-700 font-medium leading-snug">${item.tip}</p>
-                `;
+                    <p class="text-xs text-slate-700 font-medium leading-snug">${item.tip}</p>`;
                 grid.appendChild(card);
             });
         }
 
         // ==========================================
-        // MODE 2: MATCH UPPER & LOWER (גדולה וקטנה)
+        // MODE 2: MATCH CASE
         // ==========================================
         function initMatchCaseGame() {
-            const questions = [];
-            LETTERS_DATA.forEach(item => {
-                questions.push({ letterObj: item, askFor: 'lower' });
-                questions.push({ letterObj: item, askFor: 'upper' });
-            });
-            matchQueue = shuffleArray(questions);
+            const q = [];
+            LETTERS_DATA.forEach(item => { q.push({ letterObj: item, askFor: 'lower' }); q.push({ letterObj: item, askFor: 'upper' }); });
+            matchQueue = shuffleArray(q);
             matchIndex = 0;
             renderMatchQuestion();
         }
@@ -1006,108 +749,74 @@
         function renderMatchQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             currentMatchQuestion = matchQueue[matchIndex];
             const { letterObj, askFor } = currentMatchQuestion;
 
             document.getElementById('matchProgressText').textContent = `שאלה ${matchIndex + 1} מתוך ${matchQueue.length}`;
-
             const shownChar = askFor === 'lower' ? letterObj.upper : letterObj.lower;
             const correctChar = askFor === 'lower' ? letterObj.lower : letterObj.upper;
-
             document.getElementById('matchPrompt').textContent = askFor === 'lower'
                 ? `עומר, איזו אות קטנה מתאימה לאות הגדולה ${letterObj.upper}?`
                 : `עומר, איזו אות גדולה מתאימה לאות הקטנה ${letterObj.lower}?`;
-
             document.getElementById('matchTargetLetter').textContent = shownChar;
 
-            const allOthers = LETTERS_DATA.filter(l => l.id !== letterObj.id);
-            const distractors = shuffleArray(allOthers).slice(0, 3).map(l => askFor === 'lower' ? l.lower : l.upper);
-
+            const distractors = shuffleArray(LETTERS_DATA.filter(l => l.id !== letterObj.id)).slice(0, 3)
+                .map(l => askFor === 'lower' ? l.lower : l.upper);
+            // מכניסים בכוונה את האות המבלבלת (b/d, g/a)
             if (askFor === 'lower') {
                 if (letterObj.id === 'B' && !distractors.includes('d')) distractors[0] = 'd';
                 if (letterObj.id === 'D' && !distractors.includes('b')) distractors[0] = 'b';
                 if (letterObj.id === 'G' && !distractors.includes('a')) distractors[0] = 'a';
             }
 
-            const options = shuffleArray([correctChar, ...distractors]);
             const grid = document.getElementById('matchOptionsGrid');
             grid.innerHTML = '';
-
-            options.forEach(optChar => {
+            shuffleArray([correctChar, ...distractors]).forEach(optChar => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn option-btn-match h-24 sm:h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center card-bounce";
                 btn.innerHTML = `<span class="english-letter text-5xl sm:text-6xl font-bold text-slate-800 pointer-events-none">${optChar}</span>`;
-                btn.onclick = () => {
-                    btn.blur();
-                    handleMatchAnswer(optChar, correctChar, btn, letterObj);
-                };
+                btn.onclick = () => { btn.blur(); handleMatchAnswer(optChar, correctChar, btn, letterObj); };
                 grid.appendChild(btn);
             });
         }
 
         function speakCurrentTarget() {
-            if (!currentMatchQuestion) return;
-            speakLetter(currentMatchQuestion.letterObj.upper);
+            if (currentMatchQuestion) speakLetter(currentMatchQuestion.letterObj.upper);
         }
 
-        function handleMatchAnswer(selected, correct, btnElement, letterObj) {
+        function handleMatchAnswer(selected, correct, btn, letterObj) {
             if (isWaitingNext) return;
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             if (selected === correct) {
                 isWaitingNext = true;
                 playTone('correct');
-                speakLetter(letterObj.upper);
-                btnElement.className = "option-btn h-24 sm:h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
-                btnElement.querySelector('span').className = "english-letter text-5xl sm:text-6xl font-bold text-white pointer-events-none";
-
+                later(() => speakLetter(letterObj.upper), 400);
+                btn.className = "option-btn h-24 sm:h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
+                btn.querySelector('span').className = "english-letter text-5xl sm:text-6xl font-bold text-white pointer-events-none";
                 updateStats(10);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} (${letterObj.upper} מתאימה ל-${letterObj.lower})`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} (${letterObj.upper} מתאימה ל-${letterObj.lower})`, true);
+                later(() => {
                     matchIndex++;
-                    if (matchIndex < matchQueue.length) {
-                        renderMatchQuestion();
-                    } else {
-                        showCelebration("אלוף האותיות עומר! 🏆", "זיהית את כל האותיות הגדולות והקטנות בהצלחה!");
-                    }
-                }, 1100);
+                    if (matchIndex < matchQueue.length) renderMatchQuestion();
+                    else showCelebration("אלוף האותיות עומר! 🏆", "זיהית את כל האותיות הגדולות והקטנות בהצלחה!");
+                }, 1400);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
-                
-                if ((selected === 'b' && correct === 'd') || (selected === 'd' && correct === 'b')) {
+                markWrong(btn);
+                if ((selected === 'b' && correct === 'd') || (selected === 'd' && correct === 'b'))
                     showFeedback("כמעט עומר! זכור: ב-b הבטן פונה ימינה (כמו ב-B), וב-d הבטן פונה שמאלה!", false);
-                } else {
-                    showFeedback("לא נורא עומר, נסה שוב! 💪", false);
-                }
-
-                setTimeout(() => {
-                    btnElement.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
-                    btnElement.blur();
-                }, 450);
+                else showFeedback("לא נורא עומר, נסה שוב! 💪", false);
             }
         }
 
         // ==========================================
-        // MODE 3: FIND THE LETTER (זהה את האות)
+        // MODE 3: FIND LETTER (משמיעה בלבד - בלי לגלות את שם האות בכתב)
         // ==========================================
         function initFindLetterGame() {
-            const questions = [];
-            LETTERS_DATA.forEach(item => {
-                questions.push({ letterObj: item, targetCase: 'upper' });
-                questions.push({ letterObj: item, targetCase: 'lower' });
-            });
-            findQueue = shuffleArray(questions);
+            const q = [];
+            LETTERS_DATA.forEach(item => { q.push({ letterObj: item, targetCase: 'upper' }); q.push({ letterObj: item, targetCase: 'lower' }); });
+            findQueue = shuffleArray(q);
             findIndex = 0;
             renderFindQuestion();
         }
@@ -1115,148 +824,110 @@
         function renderFindQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             currentFindQuestion = findQueue[findIndex];
             const { letterObj, targetCase } = currentFindQuestion;
 
             document.getElementById('findProgressText').textContent = `שאלה ${findIndex + 1} מתוך ${findQueue.length}`;
-
             const caseWord = targetCase === 'upper' ? 'הגדולה' : 'הקטנה';
-            document.getElementById('findInstructionText').innerHTML = `עומר, הקשב ובחר את האות ${caseWord} <span class="text-indigo-600 underline">״${letterObj.hebrewName}״</span>!`;
-            document.getElementById('findSubHint').textContent = `לחץ על כפתור הרמקול הכתום כדי לשמוע שוב את האות`;
+            document.getElementById('findInstructionText').innerHTML = `עומר, הקשב ובחר את האות <span class="text-indigo-600 underline">${caseWord}</span> ששמעת!`;
+            document.getElementById('findSubHint').textContent = `לחץ על הרמקול הכתום כדי לשמוע שוב`;
 
             const correctChar = targetCase === 'upper' ? letterObj.upper : letterObj.lower;
-            const others = LETTERS_DATA.filter(l => l.id !== letterObj.id);
-            const distractors = shuffleArray(others).slice(0, 3).map(l => targetCase === 'upper' ? l.upper : l.lower);
+            const distractors = shuffleArray(LETTERS_DATA.filter(l => l.id !== letterObj.id)).slice(0, 3)
+                .map(l => targetCase === 'upper' ? l.upper : l.lower);
 
-            const options = shuffleArray([correctChar, ...distractors]);
             const grid = document.getElementById('findOptionsGrid');
             grid.innerHTML = '';
-
-            options.forEach(optChar => {
+            shuffleArray([correctChar, ...distractors]).forEach(optChar => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn option-btn-find h-24 sm:h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center card-bounce";
                 btn.innerHTML = `<span class="english-letter text-5xl sm:text-6xl font-bold text-slate-800 pointer-events-none">${optChar}</span>`;
-                btn.onclick = () => {
-                    btn.blur();
-                    handleFindAnswer(optChar, correctChar, btn, letterObj);
-                };
+                btn.onclick = () => { btn.blur(); handleFindAnswer(optChar, correctChar, btn, letterObj); };
                 grid.appendChild(btn);
             });
-
-            setTimeout(() => playFindAudioPrompt(), 200);
+            later(playFindAudioPrompt, 300);
         }
 
         function toggleFindHint() {
             if (!currentFindQuestion) return;
             const { letterObj } = currentFindQuestion;
-            document.getElementById('findSubHint').textContent = `רמז לעומר: כמו במילה ${letterObj.word} (${letterObj.wordHeb}) ${letterObj.emoji}`;
+            document.getElementById('findSubHint').textContent = `רמז: האות ״${letterObj.hebrewName}״, כמו במילה ${letterObj.word} (${letterObj.wordHeb}) ${letterObj.emoji}`;
             speakLetter(letterObj.upper, letterObj.word);
         }
 
         function playFindAudioPrompt() {
-            if (!currentFindQuestion) return;
-            speakLetter(currentFindQuestion.letterObj.upper);
+            if (currentFindQuestion) speakLetter(currentFindQuestion.letterObj.upper);
         }
 
-        function handleFindAnswer(selected, correct, btnElement, letterObj) {
+        function handleFindAnswer(selected, correct, btn, letterObj) {
             if (isWaitingNext) return;
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             if (selected === correct) {
                 isWaitingNext = true;
                 playTone('correct');
-                btnElement.className = "option-btn h-24 sm:h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
-                btnElement.querySelector('span').className = "english-letter text-5xl sm:text-6xl font-bold text-white pointer-events-none";
-
+                btn.className = "option-btn h-24 sm:h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
+                btn.querySelector('span').className = "english-letter text-5xl sm:text-6xl font-bold text-white pointer-events-none";
                 updateStats(10);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} זו האות ${correct} (${letterObj.hebrewName})!`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} זו האות ${correct} (${letterObj.hebrewName})!`, true);
+                later(() => {
                     findIndex++;
-                    if (findIndex < findQueue.length) {
-                        renderFindQuestion();
-                    } else {
-                        showCelebration("כל הכבוד עומר! 🎧🏆", "זיהית את כל 10 האותיות משמיעה וקריאה!");
-                    }
-                }, 1100);
+                    if (findIndex < findQueue.length) renderFindQuestion();
+                    else showCelebration("כל הכבוד עומר! 🎧🏆", "זיהית את כל 10 האותיות משמיעה!");
+                }, 1200);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
-                showFeedback(`נסה שוב עומר! חפש את האות ${letterObj.hebrewName} (${letterObj.emoji})`, false);
-                setTimeout(() => {
-                    btnElement.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
-                    btnElement.blur();
-                }, 450);
+                markWrong(btn);
+                showFeedback(`נסה שוב עומר! הקשב שוב לאות או לחץ על ״רמז״`, false);
             }
         }
 
         // ==========================================
-        // MODE 4: PAIRS BOARD (לוח זוגות)
+        // MODE 4: PAIRS
         // ==========================================
         function initPairsGame() {
             hideFeedback();
             selectedPairCard = null;
             matchedPairsCount = 0;
             updatePairsRemaining();
-
-            const cardsData = [];
+            const cards = [];
             LETTERS_DATA.forEach(item => {
-                cardsData.push({ id: item.id, char: item.upper, caseType: 'upper', hebrewName: item.hebrewName });
-                cardsData.push({ id: item.id, char: item.lower, caseType: 'lower', hebrewName: item.hebrewName });
+                cards.push({ id: item.id, char: item.upper, caseType: 'upper' });
+                cards.push({ id: item.id, char: item.lower, caseType: 'lower' });
             });
-
-            const shuffled = shuffleArray(cardsData);
             const grid = document.getElementById('pairsBoardGrid');
             grid.innerHTML = '';
-
-            shuffled.forEach((cardObj, idx) => {
+            shuffleArray(cards).forEach(cardObj => {
                 const btn = document.createElement('button');
-                btn.dataset.id = cardObj.id;
-                btn.dataset.caseType = cardObj.caseType;
-                btn.dataset.index = idx;
                 btn.className = "pair-card h-24 sm:h-28 rounded-2xl bg-gradient-to-b from-white to-slate-50 border-4 border-indigo-200 shadow-md flex flex-col items-center justify-center card-bounce transition-all";
                 btn.innerHTML = `
                     <span class="english-letter text-4xl sm:text-5xl font-bold text-slate-800">${cardObj.char}</span>
-                    <span class="text-[11px] font-bold text-slate-400 mt-1">${cardObj.caseType === 'upper' ? 'גדולה' : 'קטנה'}</span>
-                `;
+                    <span class="text-[11px] font-bold text-slate-400 mt-1">${cardObj.caseType === 'upper' ? 'גדולה' : 'קטנה'}</span>`;
                 btn.onclick = () => handlePairCardClick(btn, cardObj);
                 grid.appendChild(btn);
             });
         }
 
         function updatePairsRemaining() {
-            const left = 5 - matchedPairsCount;
-            document.getElementById('pairsRemainingText').textContent = `נשארו: ${left} זוגות`;
+            document.getElementById('pairsRemainingText').textContent = `נשארו: ${5 - matchedPairsCount} זוגות`;
         }
 
-        function handlePairCardClick(btnElement, cardObj) {
-            if (btnElement.classList.contains('matched-card')) return;
-
+        function handlePairCardClick(btn, cardObj) {
+            if (btn.classList.contains('matched-card')) return;
             speakLetter(cardObj.id);
 
-            if (selectedPairCard && selectedPairCard.btn === btnElement) {
-                btnElement.classList.remove('border-amber-400', 'bg-amber-50', 'scale-105');
-                btnElement.classList.add('border-indigo-200');
+            if (selectedPairCard && selectedPairCard.btn === btn) {
+                btn.classList.remove('border-amber-400', 'bg-amber-50', 'scale-105');
+                btn.classList.add('border-indigo-200');
                 selectedPairCard = null;
                 return;
             }
-
             if (!selectedPairCard) {
-                selectedPairCard = { btn: btnElement, data: cardObj };
-                btnElement.classList.remove('border-indigo-200');
-                btnElement.classList.add('border-amber-400', 'bg-amber-50', 'scale-105');
+                selectedPairCard = { btn, data: cardObj };
+                btn.classList.remove('border-indigo-200');
+                btn.classList.add('border-amber-400', 'bg-amber-50', 'scale-105');
                 return;
             }
-
             const first = selectedPairCard;
             selectedPairCard = null;
 
@@ -1265,30 +936,19 @@
                 updateStats(15);
                 matchedPairsCount++;
                 updatePairsRemaining();
-
-                [first.btn, btnElement].forEach(el => {
-                    el.classList.add('matched-card');
+                [first.btn, btn].forEach(el => {
                     el.disabled = true;
                     el.className = "pair-card matched-card h-24 sm:h-28 rounded-2xl bg-emerald-100 border-4 border-emerald-400 text-emerald-700 flex flex-col items-center justify-center opacity-40 scale-95 transition-all";
                 });
-
                 showFeedback(`יופי עומר! מצאת את הזוג ${cardObj.id} ו-${cardObj.id.toLowerCase()}! 🎉`, true);
-
-                if (matchedPairsCount === 5) {
-                    setTimeout(() => {
-                        showCelebration("ניקית את כל הלוח עומר! 🧩🏆", "התאמת את כל 5 הזוגות של האותיות הגדולות והקטנות בלי בעיה!");
-                    }, 600);
-                }
+                if (matchedPairsCount === 5) later(() => showCelebration("ניקית את כל הלוח עומר! 🧩🏆", "התאמת את כל 5 הזוגות של האותיות הגדולות והקטנות!"), 700);
             } else {
                 playTone('wrong');
                 updateStats(0, true);
-                btnElement.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
-                first.btn.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
-
+                [first.btn, btn].forEach(el => el.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake'));
                 showFeedback("זה לא זוג מתאים, נסה שוב עומר! 💪", false);
-
                 setTimeout(() => {
-                    [first.btn, btnElement].forEach(el => {
+                    [first.btn, btn].forEach(el => {
                         el.classList.remove('border-amber-400', 'bg-amber-50', 'border-rose-400', 'bg-rose-50', 'scale-105', 'animate-shake');
                         el.classList.add('border-indigo-200');
                     });
@@ -1297,7 +957,7 @@
         }
 
         // ==========================================
-        // MODE 5: VOCABULARY EXPLORER (אוצר מילים: קטנות + גדולות + עברית)
+        // MODE 5: VOCAB EXPLORER
         // ==========================================
         function initVocabExplorer() {
             const catContainer = document.getElementById('vocabCategoryTabs');
@@ -1308,43 +968,33 @@
                     ? "px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white shadow-sm"
                     : "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50";
                 btn.textContent = cat.label;
-                btn.onclick = () => {
-                    activeVocabCategory = cat.id;
-                    initVocabExplorer();
-                };
+                btn.onclick = () => { activeVocabCategory = cat.id; initVocabExplorer(); };
                 catContainer.appendChild(btn);
             });
 
-            const filtered = activeVocabCategory === 'all'
-                ? EXAM_VOCABULARY
+            const filtered = activeVocabCategory === 'all' ? EXAM_VOCABULARY
                 : EXAM_VOCABULARY.filter(item => item.category === activeVocabCategory);
-
             const grid = document.getElementById('vocabGrid');
             grid.innerHTML = '';
-
             filtered.forEach(item => {
-                const lowerForm = item.word.toLowerCase();
-                const upperForm = item.word.toUpperCase();
-                const emojiHtml = item.emoji ? `<div class="text-3xl my-1">${item.emoji}</div>` : `<div class="h-3"></div>`;
                 const card = document.createElement('div');
                 card.className = "bg-gradient-to-b from-white to-slate-50 border-2 border-slate-200 hover:border-emerald-400 rounded-2xl p-3 flex flex-col items-center justify-between text-center shadow-sm cursor-pointer card-bounce";
-                card.onclick = () => speakEnglishPhrase(item.word);
+                card.onclick = () => speak(item.word);
                 card.innerHTML = `
                     <div class="w-full flex justify-between items-center text-[11px] text-slate-400">
                         <span class="font-bold text-indigo-600">${item.startsWith ? `אות: ${item.startsWith}` : ''}</span>
                         <span>🔊</span>
                     </div>
-                    ${emojiHtml}
-                    <div class="english-letter font-bold text-lg text-slate-800 leading-tight">${lowerForm}</div>
-                    <div class="english-letter font-bold text-sm text-indigo-600 tracking-wide mt-0.5">${upperForm}</div>
-                    <div class="text-xs font-extrabold text-emerald-700 mt-1.5 pt-1 border-t border-slate-100 w-full">${item.hebrew}</div>
-                `;
+                    ${hasPic(item) ? `<div class="text-3xl my-1">${picHtml(item)}</div>` : `<div class="h-3"></div>`}
+                    <div class="english-letter font-bold text-lg text-slate-800 leading-tight">${item.word}</div>
+                    <div class="english-letter font-bold text-sm text-indigo-600 tracking-wide mt-0.5">${item.word.toUpperCase()}</div>
+                    <div class="text-xs font-extrabold text-emerald-700 mt-1.5 pt-1 border-t border-slate-100 w-full">${item.hebrew}</div>`;
                 grid.appendChild(card);
             });
         }
 
         // ==========================================
-        // MODE 5B: FULL 54-WORD VOCABULARY QUIZ
+        // MODE 5B: 54-WORD QUIZ
         // ==========================================
         function initVocabQuiz() {
             vocabQuizQueue = shuffleArray(EXAM_VOCABULARY);
@@ -1355,88 +1005,59 @@
         function renderVocabQuizQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
-            currentVocabQuizQ = vocabQuizQueue[vocabQuizIndex];
+            blurActive();
+            const q = currentVocabQuizQ = vocabQuizQueue[vocabQuizIndex];
             document.getElementById('vocabQuizProgress').textContent = `מילה ${vocabQuizIndex + 1} מתוך ${vocabQuizQueue.length}`;
-            document.getElementById('vocabQuizLower').textContent = currentVocabQuizQ.word.toLowerCase();
-            document.getElementById('vocabQuizUpper').textContent = currentVocabQuizQ.word.toUpperCase();
+            document.getElementById('vocabQuizLower').textContent = q.word;
+            document.getElementById('vocabQuizUpper').textContent = q.word.toUpperCase();
 
-            const others = shuffleArray(EXAM_VOCABULARY.filter(v => v.word !== currentVocabQuizQ.word)).slice(0, 3);
-            const options = shuffleArray([currentVocabQuizQ, ...others]);
-
+            const others = shuffleArray(EXAM_VOCABULARY.filter(v => v.word !== q.word && (q.group === 'color' || !sameGroup(v, q)))).slice(0, 3);
             const grid = document.getElementById('vocabQuizOptions');
             grid.innerHTML = '';
-
-            options.forEach(opt => {
+            shuffleArray([q, ...others]).forEach(opt => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn option-btn-match min-h-[84px] rounded-2xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center gap-2 px-3 py-2 card-bounce";
-                const emojiSpan = opt.emoji ? `<span class="text-2xl sm:text-3xl pointer-events-none">${opt.emoji}</span>` : '';
-                btn.innerHTML = `
-                    ${emojiSpan}
-                    <span class="text-base sm:text-lg font-extrabold text-slate-800 pointer-events-none">${opt.hebrew}</span>
-                `;
-                btn.onclick = () => {
-                    btn.blur();
-                    handleVocabQuizAnswer(opt.word === currentVocabQuizQ.word, btn);
-                };
+                btn.innerHTML = `${picHtml(opt, 'text-2xl sm:text-3xl')}
+                    <span class="text-base sm:text-lg font-extrabold text-slate-800 pointer-events-none">${opt.hebrew}</span>`;
+                btn.onclick = () => { btn.blur(); handleVocabQuizAnswer(opt.word === q.word, btn); };
                 grid.appendChild(btn);
             });
-
-            setTimeout(() => replayVocabQuizWord(), 200);
+            later(replayVocabQuizWord, 300);
         }
 
-        function replayVocabQuizWord() {
-            if (!currentVocabQuizQ) return;
-            speakEnglishPhrase(currentVocabQuizQ.word);
-        }
+        function replayVocabQuizWord() { if (currentVocabQuizQ) speak(currentVocabQuizQ.word); }
 
-        function handleVocabQuizAnswer(isCorrect, btnElement) {
+        function handleVocabQuizAnswer(isCorrect, btn) {
             if (isWaitingNext) return;
             if (isCorrect) {
                 isWaitingNext = true;
                 playTone('correct');
-                btnElement.className = "option-btn min-h-[84px] rounded-2xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center gap-2 px-3 py-2 scale-105 transition-all";
-                btnElement.querySelectorAll('span').forEach(s => s.classList.add('text-white'));
+                btn.className = "option-btn min-h-[84px] rounded-2xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center gap-2 px-3 py-2 scale-105 transition-all";
+                btn.querySelectorAll('span').forEach(s => s.classList.add('text-white'));
                 updateStats(10);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} (${currentVocabQuizQ.word} = ${currentVocabQuizQ.hebrew})`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} (${currentVocabQuizQ.word} = ${currentVocabQuizQ.hebrew})`, true);
+                later(() => {
                     vocabQuizIndex++;
-                    if (vocabQuizIndex < vocabQuizQueue.length) {
-                        renderVocabQuizQuestion();
-                    } else {
-                        showCelebration("וואו עומר! עברת את כל 54 המילים! 🎯🏆", "אתה שולט באוצר המילים של המבחן ב-100%!");
-                    }
-                }, 1050);
+                    if (vocabQuizIndex < vocabQuizQueue.length) renderVocabQuizQuestion();
+                    else showCelebration("וואו עומר! עברת את כל 54 המילים! 🎯🏆", "אתה שולט באוצר המילים של המבחן!");
+                }, 1100);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                markWrong(btn);
                 showFeedback("נסה שוב עומר! לחץ על המילה למעלה כדי לשמוע אותה שוב 💪", false);
-                setTimeout(() => {
-                    btnElement.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
-                }, 450);
             }
         }
 
         // ==========================================
-        // MODE 6: LISTENING COMPREHENSION (הבנת הנשמע)
+        // MODE 6: LISTENING
         // ==========================================
         function initListenWordGame() {
-            const pictureItems = shuffleArray(EXAM_VOCABULARY.filter(v => v.emoji !== '' && !['I have', 'look', 'help'].includes(v.word))).slice(0, 6);
-            const letterItems = shuffleArray(EXAM_VOCABULARY.filter(v => v.startsWith !== '')).slice(0, 4);
-
-            const combined = [
+            const pictureItems = shuffleArray(EXAM_VOCABULARY.filter(v => hasPic(v) && !['I have', 'look', 'help'].includes(v.word))).slice(0, 6);
+            const letterItems = shuffleArray(EXAM_VOCABULARY.filter(v => v.startsWith)).slice(0, 4);
+            listenWordQueue = shuffleArray([
                 ...pictureItems.map(item => ({ type: 'picture', item })),
                 ...letterItems.map(item => ({ type: 'firstLetter', item }))
-            ];
-
-            listenWordQueue = shuffleArray(combined);
+            ]);
             listenWordIndex = 0;
             renderListenWordQuestion();
         }
@@ -1444,15 +1065,10 @@
         function renderListenWordQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             currentListenWordQ = listenWordQueue[listenWordIndex];
             const { type, item } = currentListenWordQ;
-
             document.getElementById('listenWordProgress').textContent = `שאלה ${listenWordIndex + 1} מתוך ${listenWordQueue.length}`;
-
             const grid = document.getElementById('listenWordOptions');
             grid.innerHTML = '';
 
@@ -1460,85 +1076,64 @@
                 document.getElementById('listenWordBadge').textContent = "הקף את התמונה המתאימה";
                 document.getElementById('listenWordPrompt').textContent = "הקשב למילה באנגלית ובחר את התמונה המתאימה!";
                 document.getElementById('listenWordSub').textContent = "לחץ על הרמקול הירוק כדי לשמוע שוב";
-
-                const others = shuffleArray(EXAM_VOCABULARY.filter(v => v.emoji !== '' && v.word !== item.word && v.emoji !== item.emoji)).slice(0, 3);
-                const options = shuffleArray([item, ...others]);
-
-                options.forEach(opt => {
+                // בצבעים - המסיחים הם צבעים אחרים. בשאר - לא מערבבים תמונות דומות (אמא/אישה, ילד/אח...)
+                const pool = item.group === 'color'
+                    ? EXAM_VOCABULARY.filter(v => v.group === 'color' && v.word !== item.word)
+                    : EXAM_VOCABULARY.filter(v => hasPic(v) && v.word !== item.word && !sameGroup(v, item) && v.category === item.category);
+                let others = shuffleArray(pool).slice(0, 3);
+                if (others.length < 3) {
+                    const extra = shuffleArray(EXAM_VOCABULARY.filter(v => hasPic(v) && v.word !== item.word && !sameGroup(v, item) && !others.includes(v) && v.group !== 'color'));
+                    others = others.concat(extra.slice(0, 3 - others.length));
+                }
+                shuffleArray([item, ...others]).forEach(opt => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = "option-btn h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex flex-col items-center justify-center card-bounce p-2";
-                    btn.innerHTML = `
-                        <span class="text-4xl sm:text-5xl mb-1 pointer-events-none">${opt.emoji}</span>
-                        <span class="text-xs font-bold text-slate-600 pointer-events-none">${opt.hebrew}</span>
-                    `;
-                    btn.onclick = () => {
-                        btn.blur();
-                        handleListenWordAnswer(opt.word === item.word, btn, `${item.word} = ${item.hebrew} ${item.emoji}`);
-                    };
+                    btn.innerHTML = `<span class="text-5xl sm:text-6xl pointer-events-none">${picHtml(opt)}</span>`;
+                    btn.onclick = () => { btn.blur(); handleListenWordAnswer(opt.word === item.word, btn, `${item.word} = ${item.hebrew}`); };
                     grid.appendChild(btn);
                 });
             } else {
                 document.getElementById('listenWordBadge').textContent = "זיהוי אות פותחת";
                 document.getElementById('listenWordPrompt').textContent = "באיזו אות מתחילה המילה שאתה שומע?";
-                document.getElementById('listenWordSub').textContent = `רמז: ${item.emoji ? item.emoji + ' ' : ''}(${item.hebrew})`;
-
+                document.getElementById('listenWordSub').textContent = "לחץ על הרמקול הירוק כדי לשמוע שוב";
                 const correctLetter = item.startsWith;
-                const otherLetters = shuffleArray(['A', 'B', 'N', 'D', 'G'].filter(l => l !== correctLetter)).slice(0, 3);
-                const options = shuffleArray([correctLetter, ...otherLetters]);
-
-                options.forEach(ltr => {
+                const otherLetters = shuffleArray(EXAM_LETTERS.filter(l => l !== correctLetter)).slice(0, 3);
+                shuffleArray([correctLetter, ...otherLetters]).forEach(ltr => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = "option-btn h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center card-bounce";
-                    btn.innerHTML = `<span class="english-letter text-5xl font-bold text-slate-800 pointer-events-none">${ltr} ${ltr.toLowerCase()}</span>`;
-                    btn.onclick = () => {
-                        btn.blur();
-                        handleListenWordAnswer(ltr === correctLetter, btn, `המילה ${item.word} מתחילה באות ${correctLetter}!`);
-                    };
+                    btn.innerHTML = `<span class="english-letter text-5xl font-bold text-slate-800 pointer-events-none" dir="ltr">${ltr} ${ltr.toLowerCase()}</span>`;
+                    btn.onclick = () => { btn.blur(); handleListenWordAnswer(ltr === correctLetter, btn, `המילה ${item.word} מתחילה באות ${correctLetter}!`); };
                     grid.appendChild(btn);
                 });
             }
-
-            setTimeout(() => replayListenWord(), 250);
+            later(replayListenWord, 300);
         }
 
-        function replayListenWord() {
-            if (!currentListenWordQ) return;
-            speakEnglishPhrase(currentListenWordQ.item.word);
-        }
+        function replayListenWord() { if (currentListenWordQ) speak(currentListenWordQ.item.word); }
 
-        function handleListenWordAnswer(isCorrect, btnElement, successText) {
+        function handleListenWordAnswer(isCorrect, btn, successText) {
             if (isWaitingNext) return;
             if (isCorrect) {
                 isWaitingNext = true;
                 playTone('correct');
-                btnElement.className = "option-btn h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex flex-col items-center justify-center scale-105 transition-all";
+                btn.className = "option-btn h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex flex-col items-center justify-center scale-105 transition-all";
                 updateStats(10);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} ${successText}`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} ${successText}`, true);
+                later(() => {
                     listenWordIndex++;
-                    if (listenWordIndex < listenWordQueue.length) {
-                        renderListenWordQuestion();
-                    } else {
-                        showCelebration("אלוף הבנת הנשמע עומר! 👂🏆", "זיהית את כל המילים והאותיות הפותחות משמיעה!");
-                    }
-                }, 1200);
+                    if (listenWordIndex < listenWordQueue.length) renderListenWordQuestion();
+                    else showCelebration("אלוף הבנת הנשמע עומר! 👂🏆", "זיהית את כל המילים והאותיות הפותחות משמיעה!");
+                }, 1300);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                markWrong(btn);
                 showFeedback("הקשב שוב למילה ונסה שנית עומר! 💪", false);
-                setTimeout(() => {
-                    btnElement.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
-                }, 450);
             }
         }
 
         // ==========================================
-        // MODE 7: READING & MATCHING (קריאה והתאמה)
+        // MODE 7: READING
         // ==========================================
         function initReadWordGame() {
             readWordQueue = shuffleArray(READING_ITEMS).slice(0, 10);
@@ -1549,71 +1144,58 @@
         function renderReadWordQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            if (document.activeElement && typeof document.activeElement.blur === 'function') {
-                document.activeElement.blur();
-            }
-
+            blurActive();
             currentReadWordQ = readWordQueue[readWordIndex];
             document.getElementById('readWordProgress').textContent = `שאלה ${readWordIndex + 1} מתוך ${readWordQueue.length}`;
             document.getElementById('readWordTargetText').textContent = currentReadWordQ.text;
-
-            const options = shuffleArray([currentReadWordQ.emoji, ...currentReadWordQ.distractors]);
             const grid = document.getElementById('readWordOptions');
             grid.innerHTML = '';
-
-            options.forEach(emojiOpt => {
+            shuffleArray([currentReadWordQ.emoji, ...currentReadWordQ.distractors]).forEach(emojiOpt => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = "option-btn h-28 rounded-3xl bg-slate-50 border-4 border-slate-200 shadow-md flex items-center justify-center card-bounce";
                 btn.innerHTML = `<span class="text-5xl sm:text-6xl pointer-events-none">${emojiOpt}</span>`;
-                btn.onclick = () => {
-                    btn.blur();
-                    handleReadWordAnswer(emojiOpt === currentReadWordQ.emoji, btn);
-                };
+                btn.onclick = () => { btn.blur(); handleReadWordAnswer(emojiOpt === currentReadWordQ.emoji, btn); };
                 grid.appendChild(btn);
             });
         }
 
-        function speakCurrentReadWord() {
-            if (!currentReadWordQ) return;
-            speakEnglishPhrase(currentReadWordQ.text);
-        }
+        function speakCurrentReadWord() { if (currentReadWordQ) speak(currentReadWordQ.text); }
 
-        function handleReadWordAnswer(isCorrect, btnElement) {
+        function handleReadWordAnswer(isCorrect, btn) {
             if (isWaitingNext) return;
             if (isCorrect) {
                 isWaitingNext = true;
                 playTone('correct');
-                speakEnglishPhrase(currentReadWordQ.text);
-                btnElement.className = "option-btn h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
+                later(() => speak(currentReadWordQ.text), 400);
+                btn.className = "option-btn h-28 rounded-3xl bg-emerald-500 border-4 border-emerald-600 text-white shadow-lg flex items-center justify-center scale-105 transition-all";
                 updateStats(10);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} (${currentReadWordQ.text} = ${currentReadWordQ.hebrew})`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} (${currentReadWordQ.text} = ${currentReadWordQ.hebrew})`, true);
+                later(() => {
                     readWordIndex++;
-                    if (readWordIndex < readWordQueue.length) {
-                        renderReadWordQuestion();
-                    } else {
-                        showCelebration("איזו קריאה אלופה עומר! 📖🏆", "קראת והתאמת את כל המילים והמשפטים בהצלחה!");
-                    }
-                }, 1200);
+                    if (readWordIndex < readWordQueue.length) renderReadWordQuestion();
+                    else showCelebration("איזו קריאה אלופה עומר! 📖🏆", "קראת והתאמת את כל המילים והמשפטים בהצלחה!");
+                }, 1800);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                markWrong(btn);
                 showFeedback("נסה לקרוא שוב לאט או לחץ על ״הקרא לי עזרה״! 💪", false);
-                setTimeout(() => {
-                    btnElement.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
-                }, 450);
             }
         }
 
         // ==========================================
-        // MODE 8: WRITING & NAME PRACTICE (כתיבה ושם)
+        // MODE 8: WRITING (שם פרטי + גדולות לקטנות)
         // ==========================================
         function initWriteWordGame() {
-            writeWordQueue = [...WRITING_ITEMS];
+            const candidates = EXAM_VOCABULARY.filter(v => /^[a-z]+$/.test(v.word) && v.word.length <= 6 && hasPic(v));
+            const words = shuffleArray(candidates).slice(0, 7).map(v => ({
+                type: 'lower', prompt: 'כתוב את המילה באותיות קטנות:', item: v,
+                display: v.word.toUpperCase(), answer: v.word, audio: v.word
+            }));
+            writeWordQueue = [
+                { type: 'name', prompt: 'כתוב את השם הפרטי שלך באנגלית (התחל באות גדולה!):', hintEmoji: '👑',
+                  display: CHILD_NAME_HE, answer: CHILD_NAME_EN, audio: CHILD_NAME_EN },
+                ...words
+            ];
             writeWordIndex = 0;
             renderWriteWordQuestion();
         }
@@ -1621,91 +1203,81 @@
         function renderWriteWordQuestion() {
             isWaitingNext = false;
             hideFeedback();
-            currentWriteWordQ = writeWordQueue[writeWordIndex];
-
+            const q = currentWriteWordQ = writeWordQueue[writeWordIndex];
             document.getElementById('writeWordProgress').textContent = `שאלה ${writeWordIndex + 1} מתוך ${writeWordQueue.length}`;
-            document.getElementById('writeWordTypeBadge').textContent = currentWriteWordQ.type === 'name' ? 'כתיבת שם פרטי' : 'גדולות לקטנות';
-            document.getElementById('writeWordPrompt').textContent = currentWriteWordQ.prompt;
-            document.getElementById('writeWordEmoji').textContent = currentWriteWordQ.hintEmoji;
-            document.getElementById('writeWordDisplay').textContent = currentWriteWordQ.display;
+            document.getElementById('writeWordTypeBadge').textContent = q.type === 'name' ? 'כתיבת שם פרטי' : 'גדולות לקטנות';
+            document.getElementById('writeWordPrompt').textContent = q.prompt;
+            document.getElementById('writeWordEmoji').innerHTML = q.type === 'name' ? q.hintEmoji : picHtml(q.item);
+            const disp = document.getElementById('writeWordDisplay');
+            disp.textContent = q.display;
+            disp.className = q.type === 'name'
+                ? "text-4xl sm:text-5xl font-bold text-slate-800"
+                : "english-letter text-4xl sm:text-5xl font-bold text-slate-800 tracking-wider";
 
             const input = document.getElementById('writeWordInput');
             input.value = '';
 
+            // כפתורי עזר: כל אות מופיעה גם כגדולה וגם כקטנה - הוא צריך לבחור נכון
             const hintContainer = document.getElementById('writeHintButtons');
             hintContainer.innerHTML = '';
-            const lettersPool = shuffleArray(currentWriteWordQ.answer.split(''));
-            lettersPool.forEach(ch => {
+            const uniq = [...new Set(q.answer.toLowerCase().split(''))];
+            const pool = shuffleArray(uniq.flatMap(ch => [ch, ch.toUpperCase()]));
+            pool.forEach(ch => {
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.className = "english-letter w-10 h-10 rounded-xl bg-slate-100 hover:bg-indigo-100 border-2 border-slate-300 font-bold text-xl text-slate-800 shadow-sm card-bounce";
                 b.textContent = ch;
-                b.onclick = () => {
-                    input.value += ch;
-                };
+                b.onclick = () => { input.value += ch; };
                 hintContainer.appendChild(b);
             });
-
             const clearBtn = document.createElement('button');
             clearBtn.type = 'button';
             clearBtn.className = "px-3 h-10 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 font-bold text-xs text-rose-700 shadow-sm";
             clearBtn.textContent = "⌫ מחק";
-            clearBtn.onclick = () => {
-                input.value = input.value.slice(0, -1);
-            };
+            clearBtn.onclick = () => { input.value = input.value.slice(0, -1); };
             hintContainer.appendChild(clearBtn);
         }
 
-        function speakCurrentWriteWord() {
-            if (!currentWriteWordQ) return;
-            speakEnglishPhrase(currentWriteWordQ.audio);
-        }
+        function speakCurrentWriteWord() { if (currentWriteWordQ) speak(currentWriteWordQ.audio); }
 
         function checkWriteAnswer() {
             if (isWaitingNext) return;
             const input = document.getElementById('writeWordInput');
             const userVal = input.value.trim();
-            const expected = currentWriteWordQ.answer;
+            const q = currentWriteWordQ;
+            const expected = q.answer;
 
             if (userVal === expected) {
                 isWaitingNext = true;
                 playTone('correct');
-                speakEnglishPhrase(expected);
+                later(() => speak(expected), 400);
                 updateStats(15);
-                const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
-                showFeedback(`${praise} כתבת מושלם: ${expected}`, true);
-
-                setTimeout(() => {
+                showFeedback(`${randomPraise()} כתבת מושלם: ${expected}`, true);
+                later(() => {
                     writeWordIndex++;
-                    if (writeWordIndex < writeWordQueue.length) {
-                        renderWriteWordQuestion();
-                    } else {
-                        showCelebration("אלוף הכתיבה Omer! ✍️🏆", "סיימת בהצלחה את תרגול הכתיבה למבחן!");
-                    }
-                }, 1200);
+                    if (writeWordIndex < writeWordQueue.length) renderWriteWordQuestion();
+                    else showCelebration(`אלוף הכתיבה ${CHILD_NAME_EN}! ✍️🏆`, "סיימת בהצלחה את תרגול הכתיבה למבחן!");
+                }, 1500);
+                return;
+            }
+
+            playTone('wrong');
+            updateStats(0, true);
+            input.classList.add('animate-shake', 'border-rose-400');
+            setTimeout(() => input.classList.remove('animate-shake', 'border-rose-400'), 450);
+
+            const sameLetters = userVal.toLowerCase() === expected.toLowerCase();
+            if (q.type === 'name' && sameLetters) {
+                if (userVal[0] !== expected[0]) showFeedback(`כמעט! שם פרטי מתחיל באות גדולה: ${expected}`, false);
+                else showFeedback(`כמעט! רק האות הראשונה גדולה, כל השאר קטנות: ${expected}`, false);
+            } else if (q.type === 'lower' && sameLetters) {
+                showFeedback(`שים לב! צריך לכתוב את כל האותיות באותיות קטנות`, false);
             } else {
-                playTone('wrong');
-                updateStats(0, true);
-                input.classList.add('animate-shake', 'border-rose-400');
-
-                if (currentWriteWordQ.type === 'name' && userVal.toLowerCase() === 'omer' && userVal[0] !== 'O') {
-                    showFeedback("כמעט עומר! זכור להתחיל שם פרטי באות גדולה: Omer", false);
-                } else if (currentWriteWordQ.type === 'lower' && userVal.toLowerCase() === expected) {
-                    showFeedback(`שים לב! צריך לכתוב את כל האותיות באותיות קטנות: ${expected}`, false);
-                } else {
-                    showFeedback(`נסה שוב עומר! אפשר להיעזר בכפתורי האותיות למטה`, false);
-                }
-
-                setTimeout(() => {
-                    input.classList.remove('animate-shake', 'border-rose-400');
-                }, 450);
+                showFeedback(`נסה שוב עומר! אפשר להיעזר בכפתורי האותיות למטה`, false);
             }
         }
 
-        // Start app in Learn mode on load
-        window.onload = function() {
-            switchMode('learn');
-        };
+        window.onload = function () { switchMode('learn'); };
     </script>
 </body>
 </html>
